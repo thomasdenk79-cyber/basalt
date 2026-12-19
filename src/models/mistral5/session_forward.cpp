@@ -18,6 +18,7 @@
 #include "models/mistral5/residency.hpp"
 
 #include <cmath>
+#include <stdexcept>
 #include <utility>
 
 namespace basalt::models::mistral5 {
@@ -227,7 +228,19 @@ void Session::sdsa(Work& w, const SdsaWeights& s, const SdsaCache& c, const floa
     const float scale = 1.0f / std::sqrt((float) g_.head_dim);
     const bool use_q8 = !w.prompt_rows(rows);
     const size_t q8_row_bytes = (size_t) g_.n_head * (size_t) (g_.head_dim / 32) * 36;
-    const auto attend = [&](const SdsaCache& sc, int row0, int nrows, int64_t kb) {
+    const auto attend = [&](SdsaCache sc, int row0, int nrows, int64_t kb) {
+        // Each chunk of a block-by-block prompt sees only its own past, including its stores on this stream.
+        const int64_t tail = w.prompt_end - sc.resident;
+        if (!use_q8 && state >= 0 && sc.pages && w.kv_stage && tail > 0 && tail <= (int64_t) nrows * g_.top_k) {
+            const size_t rb = kv_row_bytes(sc.fmt);
+            for (int64_t i = 0; i < tail; i += kKvPage) {
+                const auto* src = mapped_.at((size_t) i / kKvPage) + layer_offset(state);
+                const size_t bytes = (size_t) std::min<int64_t>(tail - i, kKvPage) * rb;
+                if (cudaMemcpyAsync(w.kv_stage + i * rb, src, bytes, cudaMemcpyHostToDevice, stream_) != cudaSuccess)
+                    throw std::runtime_error("cannot stage the mapped KV rows");
+            }
+            sc.staged = w.kv_stage;
+        }
         uint32_t* k_panels = nullptr;
         float* q_panels = nullptr;
         const int64_t pos_end = std::min(kb, backed_);

@@ -136,6 +136,8 @@ public:
     void draft_ctx(const int32_t* prompt, int64_t n, int32_t pick, void* stream);
     const float* readout(int rank = 0) const { return readout_[rank]; }
     const float* output_norm(int rank = 0) const { return output_norm_[rank]; }
+    int64_t resident() const { return resident_; }
+    uint64_t tail_bytes() const { return (uint64_t) (ctx_ - resident_) * kv_row_bytes(kv_); }
     KvFmt kv_fmt() const { return kv_; }
     int device(int rank = 0) const { return rank == 0 ? device_ : dev1_; }
     const model::LoadRequest& flags() const { return flags_; }
@@ -285,6 +287,7 @@ private:
     const float* readout_[2] = {};
     const float* output_norm_[2] = {};
     uint64_t weight_bytes_ = 0;
+    int64_t resident_ = 0;
     KvFmt kv_ = KvFmt::Fp8;
     int device_ = 0, fd_ = -1;
     int64_t ctx_ = kDefaultContext;
