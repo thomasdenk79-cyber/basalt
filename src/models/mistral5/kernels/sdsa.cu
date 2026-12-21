@@ -650,8 +650,7 @@ template <KvFmt F, bool Split, int MAX_H>
 void launch_attend_rows_tc(const float* q, int64_t ld_q, const int32_t* pos, const int32_t* sel, int rows, int heads,
                            int top_k, float scale, KvView<Split> cache, float* out, cudaStream_t st) {
     static_assert(kAttnChunk == 64, "sdsa_attend_tc threshold must match kAttnChunk");
-    launch_attend_rows_tc_only<F, MAX_H>(q, ld_q, pos, sel, rows, heads, top_k, scale, cache.rows.kv, (int64_t) cache.stride,
-                                         out, st);
+    launch_attend_rows_tc_only<F, MAX_H, Split>(q, ld_q, pos, sel, rows, heads, top_k, scale, cache, out, st);
     attend_rows_small_kernel<F, Split, MAX_H><<<(unsigned) rows, kAttnThreads, 0, st>>>(
         q, ld_q, pos, sel, heads, top_k, scale, cache, out, 0);
 }

@@ -176,7 +176,7 @@ cudaError_t PromptPath::alloc_all() {
     if (ok) ok = work_layout(*w_, g, rows_, m_.context(), bufs_);
     if (ok && deep) staging_ = (uint8_t*) bufs_.take(bytes, ok);
     const auto a = [&](size_t b) { return bufs_.take(b, ok); };
-    if (m_.tail_bytes()) w_->kv_stage = (uint8_t*) a(m_.tail_bytes());
+    if (ok && m_.tail_bytes()) w_->kv_stage = (uint8_t*) a(m_.tail_bytes());
     // Keep the tier budget. Products run in order, so the router can borrow the routed
     // output. Once the experts have been combined, the latent, indexer and key products
     // can use the update if the normalized latent lives separately in xr. The products
