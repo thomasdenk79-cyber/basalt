@@ -360,8 +360,9 @@ bool PromptPath::begin(cudaStream_t st, int rows, bool& windows, std::string& er
             return false;
         }
         // The buffers take their products' shared layout, savings() less than own (the full budget the start's placement keeps):
-        // the other chunks' streams fit beside what the buffers take.
-        const uint64_t held = tier->free_floor() + own - savings() + 2 * (uint64_t) most * slot + (uint64_t) tail_rows * pass_row_bytes(g);
+        // the other chunks' streams fit beside what the buffers take. The lend above credited the sharing: count it here too.
+        const uint64_t saved = savings();
+        const uint64_t held = tier->free_floor() + (own > saved ? own - saved : 0) + 2 * (uint64_t) most * slot + (uint64_t) tail_rows * pass_row_bytes(g);
         free_b += tier->lent_bytes();
         pass = room_chunks(free_b, held, (uint64_t) rows_ * pass_row_bytes(g), whole(), kMaxPass);
     }
