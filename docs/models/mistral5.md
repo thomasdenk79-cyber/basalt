@@ -119,9 +119,9 @@ If the startup log shows expert homes on the main card and long prompts fall bac
   full amount.
 - **Streaming:** `--kv-resident N` keeps the first N positions of each slot and all index keys on the card; the
   remaining K/V rows live in pinned RAM in pages and decode reads only selected rows across the bus, which can slow
-  generation. Long prompts can temporarily stage one layer's tail on the card. The shared pool budgets a prefix for
-  each slot, so the VRAM saved falls as the slot count rises. Zero (default) or N at or above the context keeps
-  everything resident.
+  generation. The plan leaves room for those pages before placing experts, and prompt buffers include space for one
+  layer's entire tail even for short prompts. The shared pool budgets a prefix for each slot, so the VRAM saved falls
+  as the slot count rises. Zero (default) or N at or above the context keeps everything resident.
 - **Reserve:** 512 MiB of the card stay free beside the copies (`--vram-reserve-mib`), for the kernels loaded at their
   first launch, the prompt products' pools and the graphs. When RAM holds all experts and only some copies fit back
   after a prompt, the tier leaves room for kernel modules without reserving the session a second time.
