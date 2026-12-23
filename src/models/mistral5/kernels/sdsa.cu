@@ -654,7 +654,6 @@ void launch_attend_rows_tc(const float* q, int64_t ld_q, const int32_t* pos, con
     attend_rows_small_kernel<F, Split, MAX_H><<<(unsigned) rows, kAttnThreads, 0, st>>>(
         q, ld_q, pos, sel, heads, top_k, scale, cache, out, 0);
 }
-}
 
 template <bool Q8>
 __global__ void __launch_bounds__(kAttnThreads) merge_kernel(const int32_t* __restrict__ pos, int heads, int top_k,

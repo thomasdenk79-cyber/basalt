@@ -144,7 +144,7 @@ bool Session::ensure(int64_t positions, bool& refused, std::string& err) {
         cudaStreamSynchronize(stream_);
         trim_tail(backed_);
         pk_.trim(backed_, pool);
-        if (lent) take_back(err);
+        if (st.needs_restore() && !prompt_->restore_tier(stream_, err)) return false;
         return false;
     }
     backed_ = positions;
