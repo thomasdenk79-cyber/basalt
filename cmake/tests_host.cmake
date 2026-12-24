@@ -142,6 +142,257 @@ add_executable(tier_policy_test tests/core/tier_policy_test.cpp)
 target_include_directories(tier_policy_test PRIVATE include)
 basalt_embed_manifest(tier_policy_test)
 basalt_cpu_test(NAME tier_policy_test COMMAND tier_policy_test)
+# bounded expert route/completion statistics and immutable snapshots (CPU only)
+add_executable(expert_stats_test tests/core/expert_stats_test.cpp src/core/expert_stats.cpp)
+target_include_directories(expert_stats_test PRIVATE include)
+target_link_libraries(expert_stats_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(expert_stats_test)
+basalt_cpu_test(NAME expert_stats_test COMMAND expert_stats_test)
+set_tests_properties(expert_stats_test PROPERTIES TIMEOUT 60)
+# bounded host link/kernel system statistics with dry calibration fixtures (CPU only)
+add_executable(system_stats_test tests/core/system_stats_test.cpp src/core/system_stats.cpp)
+target_include_directories(system_stats_test PRIVATE include)
+target_link_libraries(system_stats_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(system_stats_test)
+basalt_cpu_test(NAME system_stats_test COMMAND system_stats_test)
+set_tests_properties(system_stats_test PROPERTIES TIMEOUT 60)
+# bounded deterministic CBO-04 snapshot import/export with strict validation (CPU only)
+add_executable(stats_snapshot_codec_test tests/core/stats_snapshot_codec_test.cpp
+               src/core/stats_snapshot_codec.cpp src/core/expert_stats.cpp
+               src/core/system_stats.cpp)
+target_include_directories(stats_snapshot_codec_test PRIVATE include)
+target_link_libraries(stats_snapshot_codec_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(stats_snapshot_codec_test)
+basalt_cpu_test(NAME stats_snapshot_codec_test COMMAND stats_snapshot_codec_test)
+set_tests_properties(stats_snapshot_codec_test PROPERTIES TIMEOUT 60)
+
+add_executable(trace_event_codec_test tests/core/trace_event_codec_test.cpp src/core/trace_event_codec.cpp)
+target_include_directories(trace_event_codec_test PRIVATE include)
+target_link_libraries(trace_event_codec_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(trace_event_codec_test)
+basalt_cpu_test(NAME trace_event_codec_test COMMAND trace_event_codec_test)
+set_tests_properties(trace_event_codec_test PROPERTIES TIMEOUT 60)
+
+# pure CBO-05 expert cost estimator/cost DAG over immutable link/kernel snapshots (CPU only)
+add_executable(expert_cost_estimator_test tests/core/expert_cost_estimator_test.cpp
+               src/core/expert_cost_estimator.cpp src/core/system_stats.cpp)
+target_include_directories(expert_cost_estimator_test PRIVATE include)
+target_link_libraries(expert_cost_estimator_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(expert_cost_estimator_test)
+basalt_cpu_test(NAME expert_cost_estimator_test COMMAND expert_cost_estimator_test)
+set_tests_properties(expert_cost_estimator_test PROPERTIES TIMEOUT 60)
+
+# pure CBO-06 residency planner policies/capacity/hysteresis/shortlist/budget step (CPU only)
+add_executable(expert_placement_planner_test tests/core/expert_placement_planner_test.cpp
+               src/core/expert_placement_planner.cpp)
+target_include_directories(expert_placement_planner_test PRIVATE include)
+target_link_libraries(expert_placement_planner_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(expert_placement_planner_test)
+basalt_cpu_test(NAME expert_placement_planner_test COMMAND expert_placement_planner_test)
+set_tests_properties(expert_placement_planner_test PROPERTIES TIMEOUT 60)
+
+# deterministic CBO-04 offline trace replay core + synthetic fixtures (CPU only)
+add_executable(trace_replay_test tests/core/trace_replay_test.cpp
+               src/core/trace_replay.cpp src/core/trace_replay_fixture.cpp
+               src/core/trace_event_codec.cpp)
+target_include_directories(trace_replay_test PRIVATE include)
+target_link_libraries(trace_replay_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(trace_replay_test)
+basalt_cpu_test(NAME trace_replay_test COMMAND trace_replay_test)
+set_tests_properties(trace_replay_test PROPERTIES TIMEOUT 60)
+
+# reproducible CBO-04 offline replay tool CLI (CPU only; synthetic fixtures or validated CSV)
+add_executable(cbo_trace_replay src/core/trace_replay_cli.cpp
+               src/core/trace_replay.cpp src/core/trace_replay_fixture.cpp
+               src/core/trace_event_codec.cpp)
+target_include_directories(cbo_trace_replay PRIVATE include)
+target_link_libraries(cbo_trace_replay PRIVATE warnings)
+basalt_embed_manifest(cbo_trace_replay)
+
+# deterministic CBO-07 offline placement ablation replay over canonical traces (CPU only)
+add_executable(placement_ablation_test tests/core/placement_ablation_test.cpp
+               src/core/placement_ablation.cpp src/core/trace_replay.cpp
+               src/core/trace_replay_fixture.cpp src/core/trace_event_codec.cpp)
+target_include_directories(placement_ablation_test PRIVATE include)
+target_link_libraries(placement_ablation_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(placement_ablation_test)
+basalt_cpu_test(NAME placement_ablation_test COMMAND placement_ablation_test)
+set_tests_properties(placement_ablation_test PROPERTIES TIMEOUT 60)
+
+add_executable(placement_ablation_fit_test tests/core/placement_ablation_fit_test.cpp
+               src/core/placement_ablation_fit.cpp src/core/placement_ablation.cpp
+               src/core/trace_replay.cpp src/core/trace_replay_fixture.cpp
+               src/core/trace_event_codec.cpp)
+target_include_directories(placement_ablation_fit_test PRIVATE include)
+target_link_libraries(placement_ablation_fit_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(placement_ablation_fit_test)
+basalt_cpu_test(NAME placement_ablation_fit_test COMMAND placement_ablation_fit_test)
+set_tests_properties(placement_ablation_fit_test PROPERTIES TIMEOUT 60)
+
+# reproducible CBO-07 offline ablation tool CLI (CPU only; fixtures or validated CSV)
+add_executable(cbo_placement_ablation src/core/placement_ablation_cli.cpp
+               src/core/placement_ablation.cpp src/core/trace_replay.cpp
+               src/core/trace_replay_fixture.cpp src/core/trace_event_codec.cpp)
+target_include_directories(cbo_placement_ablation PRIVATE include)
+target_link_libraries(cbo_placement_ablation PRIVATE warnings)
+basalt_embed_manifest(cbo_placement_ablation)
+
+# reproducible CBO-07 offline train-only ablation fit tool CLI (CPU only)
+add_executable(cbo_placement_ablation_fit src/core/placement_ablation_fit_cli.cpp
+               src/core/placement_ablation_fit.cpp src/core/placement_ablation.cpp
+               src/core/trace_replay.cpp src/core/trace_replay_fixture.cpp
+               src/core/trace_event_codec.cpp)
+target_include_directories(cbo_placement_ablation_fit PRIVATE include)
+target_link_libraries(cbo_placement_ablation_fit PRIVATE warnings)
+basalt_embed_manifest(cbo_placement_ablation_fit)
+
+# deterministic CBO-04 bounded run_summary CSV import/export with identity checks (CPU only)
+add_executable(run_summary_codec_test tests/core/run_summary_codec_test.cpp
+               src/core/run_summary_codec.cpp)
+target_include_directories(run_summary_codec_test PRIVATE include)
+target_link_libraries(run_summary_codec_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(run_summary_codec_test)
+basalt_cpu_test(NAME run_summary_codec_test COMMAND run_summary_codec_test)
+set_tests_properties(run_summary_codec_test PROPERTIES TIMEOUT 60)
+
+# pure CBO-06 replay-fitted estimator->planner cost-gate wiring (CPU only)
+add_executable(expert_cbo_wiring_test tests/core/expert_cbo_wiring_test.cpp
+               src/core/expert_cbo_wiring.cpp src/core/expert_cost_estimator.cpp
+               src/core/expert_placement_planner.cpp src/core/system_stats.cpp)
+target_include_directories(expert_cbo_wiring_test PRIVATE include)
+target_link_libraries(expert_cbo_wiring_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(expert_cbo_wiring_test)
+basalt_cpu_test(NAME expert_cbo_wiring_test COMMAND expert_cbo_wiring_test)
+set_tests_properties(expert_cbo_wiring_test PROPERTIES TIMEOUT 60)
+
+# deterministic CBO-07 synthetic C1-C8/agent-phase trace fixtures (CPU only)
+add_executable(cbo07_trace_fixture_test tests/core/cbo07_trace_fixture_test.cpp
+               src/core/cbo07_trace_fixture.cpp src/core/trace_replay.cpp
+               src/core/trace_event_codec.cpp src/core/placement_ablation.cpp
+               src/core/placement_ablation_fit.cpp)
+target_include_directories(cbo07_trace_fixture_test PRIVATE include)
+target_link_libraries(cbo07_trace_fixture_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(cbo07_trace_fixture_test)
+basalt_cpu_test(NAME cbo07_trace_fixture_test COMMAND cbo07_trace_fixture_test)
+set_tests_properties(cbo07_trace_fixture_test PROPERTIES TIMEOUT 60)
+
+# deterministic CBO-07 chronological trace -> CBO-02 ExpertStats segment snapshots (CPU only)
+add_executable(trace_stats_replay_test tests/core/trace_stats_replay_test.cpp
+               src/core/trace_stats_replay.cpp src/core/expert_stats.cpp
+               src/core/trace_replay.cpp src/core/trace_replay_fixture.cpp
+               src/core/trace_event_codec.cpp src/core/expert_cost_estimator.cpp
+               src/core/system_stats.cpp)
+target_include_directories(trace_stats_replay_test PRIVATE include)
+target_link_libraries(trace_stats_replay_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(trace_stats_replay_test)
+basalt_cpu_test(NAME trace_stats_replay_test COMMAND trace_stats_replay_test)
+set_tests_properties(trace_stats_replay_test PROPERTIES TIMEOUT 60)
+
+# deterministic CBO-07 chronological trace -> segment stats -> estimator/planner cost gate (CPU only)
+add_executable(trace_cost_plan_replay_test tests/core/trace_cost_plan_replay_test.cpp
+               src/core/trace_cost_plan_replay.cpp src/core/trace_stats_replay.cpp
+               src/core/expert_stats.cpp src/core/expert_cost_estimator.cpp
+               src/core/expert_cbo_wiring.cpp src/core/expert_placement_planner.cpp
+               src/core/system_stats.cpp src/core/trace_replay.cpp
+               src/core/trace_replay_fixture.cpp src/core/cbo07_trace_fixture.cpp
+               src/core/trace_event_codec.cpp)
+target_include_directories(trace_cost_plan_replay_test PRIVATE include)
+target_link_libraries(trace_cost_plan_replay_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(trace_cost_plan_replay_test)
+basalt_cpu_test(NAME trace_cost_plan_replay_test COMMAND trace_cost_plan_replay_test)
+set_tests_properties(trace_cost_plan_replay_test PROPERTIES TIMEOUT 60)
+
+# deterministic CBO-07 C1-C8 regime table + train-only Pareto frontier schema (CPU only)
+add_executable(cbo07_regime_table_test tests/core/cbo07_regime_table_test.cpp
+               src/core/cbo07_regime_table.cpp src/core/placement_ablation_fit.cpp
+               src/core/placement_ablation.cpp src/core/trace_replay.cpp
+               src/core/trace_replay_fixture.cpp src/core/cbo07_trace_fixture.cpp
+               src/core/trace_event_codec.cpp)
+target_include_directories(cbo07_regime_table_test PRIVATE include)
+target_link_libraries(cbo07_regime_table_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(cbo07_regime_table_test)
+basalt_cpu_test(NAME cbo07_regime_table_test COMMAND cbo07_regime_table_test)
+set_tests_properties(cbo07_regime_table_test PROPERTIES TIMEOUT 60)
+
+# strict canonical fit-report decoder for reproducible CBO-07 regime-table CLI (CPU only)
+add_executable(cbo07_regime_table_fit_decode_test
+               tests/core/cbo07_regime_table_fit_decode_test.cpp
+               src/core/cbo07_regime_table_fit_decode.cpp
+               src/core/cbo07_regime_table.cpp src/core/placement_ablation_fit.cpp
+               src/core/placement_ablation.cpp src/core/trace_replay.cpp
+               src/core/trace_replay_fixture.cpp src/core/cbo07_trace_fixture.cpp
+               src/core/trace_event_codec.cpp)
+target_include_directories(cbo07_regime_table_fit_decode_test PRIVATE include)
+target_link_libraries(cbo07_regime_table_fit_decode_test PRIVATE model_file warnings Threads::Threads)
+basalt_embed_manifest(cbo07_regime_table_fit_decode_test)
+basalt_cpu_test(NAME cbo07_regime_table_fit_decode_test
+                COMMAND cbo07_regime_table_fit_decode_test)
+set_tests_properties(cbo07_regime_table_fit_decode_test PROPERTIES TIMEOUT 60)
+
+# reproducible CBO-07 C1-C8 regime table CLI over canonical fit-report JSONs (CPU only)
+add_executable(cbo07_regime_table_cli src/core/cbo07_regime_table_cli.cpp
+               src/core/cbo07_regime_table_fit_decode.cpp
+               src/core/cbo07_regime_table.cpp src/core/placement_ablation_fit.cpp
+               src/core/placement_ablation.cpp src/core/trace_replay.cpp
+               src/core/trace_replay_fixture.cpp src/core/cbo07_trace_fixture.cpp
+               src/core/trace_event_codec.cpp)
+target_include_directories(cbo07_regime_table_cli PRIVATE include)
+target_link_libraries(cbo07_regime_table_cli PRIVATE model_file warnings)
+basalt_embed_manifest(cbo07_regime_table_cli)
+
+# CBO-07 C1-C8 emitted-token report joining accepted regime table with run summaries
+add_executable(cbo07_regime_emitted_test tests/core/cbo07_regime_emitted_test.cpp
+               src/core/cbo07_regime_emitted.cpp src/core/cbo07_regime_table.cpp
+               src/core/placement_ablation_fit.cpp src/core/placement_ablation.cpp
+               src/core/trace_replay.cpp src/core/trace_replay_fixture.cpp
+               src/core/cbo07_trace_fixture.cpp src/core/trace_event_codec.cpp
+               src/core/run_summary_codec.cpp)
+target_include_directories(cbo07_regime_emitted_test PRIVATE include)
+target_link_libraries(cbo07_regime_emitted_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(cbo07_regime_emitted_test)
+basalt_cpu_test(NAME cbo07_regime_emitted_test COMMAND cbo07_regime_emitted_test)
+set_tests_properties(cbo07_regime_emitted_test PROPERTIES TIMEOUT 60)
+
+# reproducible CBO-07 C1-C8 emitted-token report CLI over canonical fit JSONs and run_summary CSV
+add_executable(cbo07_regime_emitted_cli src/core/cbo07_regime_emitted_cli.cpp
+               src/core/cbo07_regime_emitted.cpp
+               src/core/cbo07_regime_table_fit_decode.cpp
+               src/core/cbo07_regime_table.cpp src/core/placement_ablation_fit.cpp
+               src/core/placement_ablation.cpp src/core/trace_replay.cpp
+               src/core/trace_replay_fixture.cpp src/core/cbo07_trace_fixture.cpp
+               src/core/trace_event_codec.cpp src/core/run_summary_codec.cpp)
+target_include_directories(cbo07_regime_emitted_cli PRIVATE include)
+target_link_libraries(cbo07_regime_emitted_cli PRIVATE model_file warnings)
+basalt_embed_manifest(cbo07_regime_emitted_cli)
+
+# CBO-07 C1-C8 predicted critical-path/confidence summary over accepted regime table + trace cost-plan replay
+add_executable(cbo07_regime_prediction_test tests/core/cbo07_regime_prediction_test.cpp
+               src/core/cbo07_regime_prediction.cpp src/core/cbo07_regime_table.cpp
+               src/core/placement_ablation_fit.cpp src/core/placement_ablation.cpp
+               src/core/trace_replay.cpp src/core/trace_replay_fixture.cpp
+               src/core/cbo07_trace_fixture.cpp src/core/trace_event_codec.cpp
+               src/core/trace_cost_plan_replay.cpp src/core/trace_stats_replay.cpp
+               src/core/expert_stats.cpp src/core/expert_cost_estimator.cpp
+               src/core/expert_cbo_wiring.cpp src/core/expert_placement_planner.cpp
+               src/core/system_stats.cpp)
+target_include_directories(cbo07_regime_prediction_test PRIVATE include)
+target_link_libraries(cbo07_regime_prediction_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(cbo07_regime_prediction_test)
+basalt_cpu_test(NAME cbo07_regime_prediction_test COMMAND cbo07_regime_prediction_test)
+set_tests_properties(cbo07_regime_prediction_test PROPERTIES TIMEOUT 60)
+
+# CBO-06 replay-fitted policy selection -> planner config pure wiring (CPU only)
+add_executable(cbo06_replay_fit_wiring_test tests/core/cbo06_replay_fit_wiring_test.cpp
+               src/core/cbo06_replay_fit_wiring.cpp
+               src/core/placement_ablation_fit.cpp src/core/placement_ablation.cpp
+               src/core/trace_replay.cpp src/core/trace_replay_fixture.cpp
+               src/core/trace_event_codec.cpp src/core/expert_placement_planner.cpp)
+target_include_directories(cbo06_replay_fit_wiring_test PRIVATE include)
+target_link_libraries(cbo06_replay_fit_wiring_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(cbo06_replay_fit_wiring_test)
+basalt_cpu_test(NAME cbo06_replay_fit_wiring_test COMMAND cbo06_replay_fit_wiring_test)
+set_tests_properties(cbo06_replay_fit_wiring_test PROPERTIES TIMEOUT 60)
+
 add_executable(file_reads_test tests/core/file_reads_test.cpp src/core/file_reads.cpp)
 target_include_directories(file_reads_test PRIVATE include)
 target_compile_definitions(file_reads_test PRIVATE BASALT_TEST_TMPDIR="${CMAKE_CURRENT_BINARY_DIR}")
@@ -556,3 +807,450 @@ endif()
 # and writes real VRAM, so a machine without a device fails this test rather than skipping it silently -
 # which is correct: an engine that targets one GPU should not report a pass for having no GPU.
 basalt_gpu_test(NAME cuda_device_selftest COMMAND basalt-device --selftest)
+
+# CBO-06 replay-fitted plan selection canonical report and reproducible CLI (CPU only)
+add_executable(cbo06_replay_fit_report_test tests/core/cbo06_replay_fit_report_test.cpp
+               src/core/cbo06_replay_fit_report.cpp
+               src/core/cbo06_replay_fit_wiring.cpp
+               src/core/placement_ablation_fit.cpp src/core/placement_ablation.cpp
+               src/core/trace_replay.cpp src/core/trace_event_codec.cpp
+               src/core/expert_placement_planner.cpp)
+target_include_directories(cbo06_replay_fit_report_test PRIVATE include)
+target_link_libraries(cbo06_replay_fit_report_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(cbo06_replay_fit_report_test)
+basalt_cpu_test(NAME cbo06_replay_fit_report_test COMMAND cbo06_replay_fit_report_test)
+set_tests_properties(cbo06_replay_fit_report_test PROPERTIES TIMEOUT 60)
+
+add_executable(cbo06_replay_fit_cli src/core/cbo06_replay_fit_cli.cpp
+               src/core/cbo06_replay_fit_report.cpp
+               src/core/cbo06_replay_fit_wiring.cpp
+               src/core/cbo07_regime_table_fit_decode.cpp
+               src/core/placement_ablation_fit.cpp src/core/placement_ablation.cpp
+               src/core/trace_replay.cpp src/core/trace_event_codec.cpp
+               src/core/expert_placement_planner.cpp)
+target_include_directories(cbo06_replay_fit_cli PRIVATE include)
+target_link_libraries(cbo06_replay_fit_cli PRIVATE model_file warnings Threads::Threads)
+basalt_embed_manifest(cbo06_replay_fit_cli)
+
+# CBO-07 C1-C8 Pareto/goal-conflict + chronological-segment change report (CPU only)
+add_executable(cbo07_regime_pareto_test tests/core/cbo07_regime_pareto_test.cpp
+               src/core/cbo07_regime_pareto.cpp src/core/cbo07_regime_table.cpp
+               src/core/cbo07_regime_emitted.cpp src/core/cbo07_regime_prediction.cpp
+               src/core/cbo07_regime_prediction_decode.cpp
+               src/core/placement_ablation_fit.cpp src/core/placement_ablation.cpp
+               src/core/trace_replay.cpp src/core/trace_replay_fixture.cpp
+               src/core/cbo07_trace_fixture.cpp src/core/trace_event_codec.cpp
+               src/core/run_summary_codec.cpp src/core/trace_cost_plan_replay.cpp
+               src/core/trace_stats_replay.cpp src/core/expert_stats.cpp
+               src/core/expert_cost_estimator.cpp src/core/expert_cbo_wiring.cpp
+               src/core/expert_placement_planner.cpp src/core/system_stats.cpp)
+target_include_directories(cbo07_regime_pareto_test PRIVATE include)
+target_link_libraries(cbo07_regime_pareto_test PRIVATE model_file warnings Threads::Threads)
+basalt_embed_manifest(cbo07_regime_pareto_test)
+basalt_cpu_test(NAME cbo07_regime_pareto_test COMMAND cbo07_regime_pareto_test)
+set_tests_properties(cbo07_regime_pareto_test PROPERTIES TIMEOUT 60)
+
+# CBO-07 C1-C8 replicated run_summary throughput spread report (CPU only)
+add_executable(cbo07_regime_run_spread_test tests/core/cbo07_regime_run_spread_test.cpp
+               src/core/cbo07_regime_run_spread.cpp src/core/cbo07_regime_table.cpp
+               src/core/cbo07_regime_emitted.cpp
+               src/core/placement_ablation_fit.cpp src/core/placement_ablation.cpp
+               src/core/trace_replay.cpp src/core/trace_replay_fixture.cpp
+               src/core/cbo07_trace_fixture.cpp src/core/trace_event_codec.cpp
+               src/core/run_summary_codec.cpp)
+target_include_directories(cbo07_regime_run_spread_test PRIVATE include)
+target_link_libraries(cbo07_regime_run_spread_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(cbo07_regime_run_spread_test)
+basalt_cpu_test(NAME cbo07_regime_run_spread_test COMMAND cbo07_regime_run_spread_test)
+set_tests_properties(cbo07_regime_run_spread_test PROPERTIES TIMEOUT 60)
+
+add_executable(cbo07_regime_run_spread_cli src/core/cbo07_regime_run_spread_cli.cpp
+               src/core/cbo07_regime_run_spread.cpp
+               src/core/cbo07_regime_emitted.cpp
+               src/core/cbo07_regime_table_fit_decode.cpp
+               src/core/cbo07_regime_table.cpp src/core/placement_ablation_fit.cpp
+               src/core/placement_ablation.cpp src/core/trace_replay.cpp
+               src/core/trace_replay_fixture.cpp src/core/cbo07_trace_fixture.cpp
+               src/core/trace_event_codec.cpp src/core/run_summary_codec.cpp)
+target_include_directories(cbo07_regime_run_spread_cli PRIVATE include)
+target_link_libraries(cbo07_regime_run_spread_cli PRIVATE model_file warnings)
+basalt_embed_manifest(cbo07_regime_run_spread_cli)
+
+# CBO-07 C1-C8 reproducible Pareto/goal-conflict report CLI (CPU only)
+add_executable(cbo07_regime_pareto_cli src/core/cbo07_regime_pareto_cli.cpp
+               src/core/cbo07_regime_pareto.cpp
+               src/core/cbo07_regime_prediction_decode.cpp
+               src/core/cbo07_regime_table_fit_decode.cpp
+               src/core/cbo07_regime_table.cpp src/core/cbo07_regime_emitted.cpp
+               src/core/cbo07_regime_prediction.cpp
+               src/core/placement_ablation_fit.cpp src/core/placement_ablation.cpp
+               src/core/trace_replay.cpp src/core/trace_replay_fixture.cpp
+               src/core/cbo07_trace_fixture.cpp src/core/trace_event_codec.cpp
+               src/core/run_summary_codec.cpp src/core/trace_cost_plan_replay.cpp
+               src/core/trace_stats_replay.cpp src/core/expert_stats.cpp
+               src/core/expert_cost_estimator.cpp src/core/expert_cbo_wiring.cpp
+               src/core/expert_placement_planner.cpp src/core/system_stats.cpp)
+target_include_directories(cbo07_regime_pareto_cli PRIVATE include)
+target_link_libraries(cbo07_regime_pareto_cli PRIVATE model_file warnings)
+basalt_embed_manifest(cbo07_regime_pareto_cli)
+
+# CBO-03 passive completed-event EWMA accumulator (CPU only)
+add_executable(cbo03_ewma_test tests/core/cbo03_ewma_test.cpp
+               src/core/cbo03_ewma.cpp)
+target_include_directories(cbo03_ewma_test PRIVATE include)
+target_link_libraries(cbo03_ewma_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(cbo03_ewma_test)
+basalt_cpu_test(NAME cbo03_ewma_test COMMAND cbo03_ewma_test)
+set_tests_properties(cbo03_ewma_test PROPERTIES TIMEOUT 60)
+
+# CBO-03 dry-only passive completed-event ingress ring/records (CPU only)
+add_executable(cbo03_passive_ingress_test tests/core/cbo03_passive_ingress_test.cpp
+               src/core/cbo03_passive_ingress.cpp src/core/system_stats.cpp)
+target_include_directories(cbo03_passive_ingress_test PRIVATE include)
+target_link_libraries(cbo03_passive_ingress_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(cbo03_passive_ingress_test)
+basalt_cpu_test(NAME cbo03_passive_ingress_test COMMAND cbo03_passive_ingress_test)
+set_tests_properties(cbo03_passive_ingress_test PROPERTIES TIMEOUT 60)
+
+# CBO-06 host-only Qwen4 tier adapter view/validation/builder (CPU only)
+add_executable(qwen4_tier_adapter_test tests/core/qwen4_tier_adapter_test.cpp
+               src/core/qwen4_tier_adapter.cpp src/core/expert_placement_planner.cpp)
+target_include_directories(qwen4_tier_adapter_test PRIVATE include)
+target_link_libraries(qwen4_tier_adapter_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(qwen4_tier_adapter_test)
+basalt_cpu_test(NAME qwen4_tier_adapter_test COMMAND qwen4_tier_adapter_test)
+set_tests_properties(qwen4_tier_adapter_test PROPERTIES TIMEOUT 60)
+
+# CBO-06 host-only Qwen4 measured-cost input adapter (CPU only)
+add_executable(qwen4_measured_cost_test tests/core/qwen4_measured_cost_test.cpp
+               src/core/qwen4_measured_cost.cpp src/core/qwen4_tier_adapter.cpp
+               src/core/expert_placement_planner.cpp src/core/expert_cost_estimator.cpp
+               src/core/expert_cbo_wiring.cpp src/core/system_stats.cpp
+               src/core/expert_stats.cpp)
+target_include_directories(qwen4_measured_cost_test PRIVATE include)
+target_link_libraries(qwen4_measured_cost_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(qwen4_measured_cost_test)
+basalt_cpu_test(NAME qwen4_measured_cost_test COMMAND qwen4_measured_cost_test)
+set_tests_properties(qwen4_measured_cost_test PROPERTIES TIMEOUT 60)
+
+# CBO-07 residual-error calibration by phase and C1..C8 regime (CPU only)
+add_executable(cbo07_prediction_calibration_test
+               tests/core/cbo07_prediction_calibration_test.cpp
+               src/core/cbo07_prediction_calibration.cpp
+               src/core/expert_cost_estimator.cpp
+               src/core/cbo07_trace_fixture.cpp
+               src/core/system_stats.cpp)
+target_include_directories(cbo07_prediction_calibration_test PRIVATE include)
+target_link_libraries(cbo07_prediction_calibration_test PRIVATE model_file warnings Threads::Threads)
+basalt_embed_manifest(cbo07_prediction_calibration_test)
+basalt_cpu_test(NAME cbo07_prediction_calibration_test COMMAND cbo07_prediction_calibration_test)
+set_tests_properties(cbo07_prediction_calibration_test PROPERTIES TIMEOUT 60)
+
+# CBO-07 paired predicted/observed sample CSV codec for calibration reports (CPU only)
+add_executable(cbo07_prediction_calibration_codec_test
+               tests/core/cbo07_prediction_calibration_codec_test.cpp
+               src/core/cbo07_prediction_calibration_codec.cpp
+               src/core/cbo07_prediction_calibration.cpp
+               src/core/expert_cost_estimator.cpp
+               src/core/cbo07_trace_fixture.cpp
+               src/core/system_stats.cpp)
+target_include_directories(cbo07_prediction_calibration_codec_test PRIVATE include)
+target_link_libraries(cbo07_prediction_calibration_codec_test PRIVATE model_file warnings Threads::Threads)
+basalt_embed_manifest(cbo07_prediction_calibration_codec_test)
+basalt_cpu_test(NAME cbo07_prediction_calibration_codec_test COMMAND cbo07_prediction_calibration_codec_test)
+set_tests_properties(cbo07_prediction_calibration_codec_test PROPERTIES TIMEOUT 60)
+
+# CBO-07 reproducible residual-error calibration report CLI (CPU only)
+add_executable(cbo07_prediction_calibration_cli
+               src/core/cbo07_prediction_calibration_cli.cpp
+               src/core/cbo07_prediction_calibration_codec.cpp
+               src/core/cbo07_prediction_calibration.cpp
+               src/core/expert_cost_estimator.cpp
+               src/core/cbo07_trace_fixture.cpp
+               src/core/system_stats.cpp)
+target_include_directories(cbo07_prediction_calibration_cli PRIVATE include)
+target_link_libraries(cbo07_prediction_calibration_cli PRIVATE model_file warnings)
+basalt_embed_manifest(cbo07_prediction_calibration_cli)
+
+# CBO-07 residual-error calibrated prediction caveat join (CPU only)
+add_executable(cbo07_regime_prediction_calibration_test
+               tests/core/cbo07_regime_prediction_calibration_test.cpp
+               src/core/cbo07_regime_prediction_calibration.cpp
+               src/core/cbo07_prediction_calibration.cpp
+               src/core/cbo07_prediction_calibration_decode.cpp
+               src/core/cbo07_regime_prediction.cpp
+               src/core/cbo07_regime_prediction_decode.cpp
+               src/core/cbo07_regime_table.cpp
+               src/core/placement_ablation_fit.cpp src/core/placement_ablation.cpp
+               src/core/trace_replay.cpp src/core/trace_replay_fixture.cpp
+               src/core/cbo07_trace_fixture.cpp src/core/trace_event_codec.cpp
+               src/core/trace_cost_plan_replay.cpp src/core/trace_stats_replay.cpp
+               src/core/expert_stats.cpp src/core/expert_cost_estimator.cpp
+               src/core/expert_cbo_wiring.cpp src/core/expert_placement_planner.cpp
+               src/core/system_stats.cpp)
+target_include_directories(cbo07_regime_prediction_calibration_test PRIVATE include)
+target_link_libraries(cbo07_regime_prediction_calibration_test PRIVATE model_file warnings Threads::Threads)
+basalt_embed_manifest(cbo07_regime_prediction_calibration_test)
+basalt_cpu_test(NAME cbo07_regime_prediction_calibration_test COMMAND cbo07_regime_prediction_calibration_test)
+set_tests_properties(cbo07_regime_prediction_calibration_test PROPERTIES TIMEOUT 60)
+
+# CBO-07 reproducible residual-error calibrated prediction caveat CLI (CPU only)
+add_executable(cbo07_regime_prediction_calibration_cli
+               src/core/cbo07_regime_prediction_calibration_cli.cpp
+               src/core/cbo07_regime_prediction_calibration.cpp
+               src/core/cbo07_prediction_calibration.cpp
+               src/core/cbo07_prediction_calibration_decode.cpp
+               src/core/cbo07_regime_prediction.cpp
+               src/core/cbo07_regime_prediction_decode.cpp
+               src/core/cbo07_regime_table.cpp
+               src/core/placement_ablation_fit.cpp src/core/placement_ablation.cpp
+               src/core/trace_replay.cpp src/core/trace_replay_fixture.cpp
+               src/core/cbo07_trace_fixture.cpp src/core/trace_event_codec.cpp
+               src/core/trace_cost_plan_replay.cpp src/core/trace_stats_replay.cpp
+               src/core/expert_stats.cpp src/core/expert_cost_estimator.cpp
+               src/core/expert_cbo_wiring.cpp src/core/expert_placement_planner.cpp
+               src/core/system_stats.cpp)
+target_include_directories(cbo07_regime_prediction_calibration_cli PRIVATE include)
+target_link_libraries(cbo07_regime_prediction_calibration_cli PRIVATE model_file warnings)
+basalt_embed_manifest(cbo07_regime_prediction_calibration_cli)
+
+# CBO-07 strict canonical calibrated prediction caveat decoder (CPU only)
+add_executable(cbo07_regime_prediction_calibration_decode_test
+               tests/core/cbo07_regime_prediction_calibration_decode_test.cpp
+               src/core/cbo07_regime_prediction_calibration_decode.cpp
+               src/core/cbo07_regime_prediction_calibration.cpp
+               src/core/cbo07_prediction_calibration.cpp
+               src/core/cbo07_regime_prediction.cpp
+               src/core/cbo07_regime_table.cpp
+               src/core/placement_ablation_fit.cpp src/core/placement_ablation.cpp
+               src/core/trace_replay.cpp src/core/trace_replay_fixture.cpp
+               src/core/cbo07_trace_fixture.cpp src/core/trace_event_codec.cpp
+               src/core/trace_cost_plan_replay.cpp src/core/trace_stats_replay.cpp
+               src/core/expert_stats.cpp src/core/expert_cost_estimator.cpp
+               src/core/expert_cbo_wiring.cpp src/core/expert_placement_planner.cpp
+               src/core/system_stats.cpp)
+target_include_directories(cbo07_regime_prediction_calibration_decode_test PRIVATE include)
+target_link_libraries(cbo07_regime_prediction_calibration_decode_test PRIVATE model_file warnings Threads::Threads)
+basalt_embed_manifest(cbo07_regime_prediction_calibration_decode_test)
+basalt_cpu_test(NAME cbo07_regime_prediction_calibration_decode_test COMMAND cbo07_regime_prediction_calibration_decode_test)
+set_tests_properties(cbo07_regime_prediction_calibration_decode_test PROPERTIES TIMEOUT 60)
+
+# CBO-07 dry calibrated-confidence Pareto consumer over strict caveat decoder (CPU only)
+add_executable(cbo07_regime_calibrated_pareto_test
+               tests/core/cbo07_regime_calibrated_pareto_test.cpp
+               src/core/cbo07_regime_calibrated_pareto.cpp
+               src/core/cbo07_regime_prediction_calibration_decode.cpp
+               src/core/cbo07_regime_prediction_calibration.cpp
+               src/core/cbo07_regime_pareto.cpp
+               src/core/cbo07_prediction_calibration.cpp
+               src/core/cbo07_regime_prediction.cpp
+               src/core/cbo07_regime_prediction_decode.cpp
+               src/core/cbo07_regime_emitted.cpp
+               src/core/run_summary_codec.cpp
+               src/core/cbo07_regime_table.cpp
+               src/core/placement_ablation_fit.cpp src/core/placement_ablation.cpp
+               src/core/trace_replay.cpp src/core/trace_replay_fixture.cpp
+               src/core/cbo07_trace_fixture.cpp src/core/trace_event_codec.cpp
+               src/core/trace_cost_plan_replay.cpp src/core/trace_stats_replay.cpp
+               src/core/expert_stats.cpp src/core/expert_cost_estimator.cpp
+               src/core/expert_cbo_wiring.cpp src/core/expert_placement_planner.cpp
+               src/core/system_stats.cpp)
+target_include_directories(cbo07_regime_calibrated_pareto_test PRIVATE include)
+target_link_libraries(cbo07_regime_calibrated_pareto_test PRIVATE model_file warnings Threads::Threads)
+basalt_embed_manifest(cbo07_regime_calibrated_pareto_test)
+basalt_cpu_test(NAME cbo07_regime_calibrated_pareto_test COMMAND cbo07_regime_calibrated_pareto_test)
+set_tests_properties(cbo07_regime_calibrated_pareto_test PROPERTIES TIMEOUT 60)
+
+# CBO-07 reproducible calibrated-confidence Pareto consumer CLI (CPU only)
+add_executable(cbo07_regime_calibrated_pareto_cli
+               src/core/cbo07_regime_calibrated_pareto_cli.cpp
+               src/core/cbo07_regime_calibrated_pareto.cpp
+               src/core/cbo07_regime_prediction_calibration_decode.cpp
+               src/core/cbo07_regime_prediction_calibration.cpp
+               src/core/cbo07_prediction_calibration_decode.cpp
+               src/core/cbo07_prediction_calibration.cpp
+               src/core/cbo07_regime_pareto.cpp
+               src/core/cbo07_regime_prediction_decode.cpp
+               src/core/cbo07_regime_prediction.cpp
+               src/core/cbo07_regime_table_fit_decode.cpp
+               src/core/cbo07_regime_table.cpp src/core/cbo07_regime_emitted.cpp
+               src/core/placement_ablation_fit.cpp src/core/placement_ablation.cpp
+               src/core/trace_replay.cpp src/core/trace_replay_fixture.cpp
+               src/core/cbo07_trace_fixture.cpp src/core/trace_event_codec.cpp
+               src/core/run_summary_codec.cpp src/core/trace_cost_plan_replay.cpp
+               src/core/trace_stats_replay.cpp src/core/expert_stats.cpp
+               src/core/expert_cost_estimator.cpp src/core/expert_cbo_wiring.cpp
+               src/core/expert_placement_planner.cpp src/core/system_stats.cpp)
+target_include_directories(cbo07_regime_calibrated_pareto_cli PRIVATE include)
+target_link_libraries(cbo07_regime_calibrated_pareto_cli PRIVATE model_file warnings)
+basalt_embed_manifest(cbo07_regime_calibrated_pareto_cli)
+
+# CBO-07 bounded strict raw plan replay input decoder (CPU only)
+add_executable(trace_cost_plan_decode_test tests/core/trace_cost_plan_decode_test.cpp
+               src/core/trace_cost_plan_decode.cpp
+               src/core/trace_cost_plan_replay.cpp src/core/trace_stats_replay.cpp
+               src/core/expert_stats.cpp src/core/expert_cost_estimator.cpp
+               src/core/expert_cbo_wiring.cpp src/core/expert_placement_planner.cpp
+               src/core/system_stats.cpp
+               src/core/trace_replay.cpp src/core/trace_replay_fixture.cpp
+               src/core/cbo07_trace_fixture.cpp src/core/trace_event_codec.cpp)
+target_include_directories(trace_cost_plan_decode_test PRIVATE include)
+target_link_libraries(trace_cost_plan_decode_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(trace_cost_plan_decode_test)
+basalt_cpu_test(NAME trace_cost_plan_decode_test COMMAND trace_cost_plan_decode_test)
+set_tests_properties(trace_cost_plan_decode_test PROPERTIES TIMEOUT 60)
+
+# CBO-07 reproducible raw-plan prediction CLI over canonical fits + raw plans (CPU only)
+add_executable(cbo07_regime_prediction_cli
+               src/core/cbo07_regime_prediction_cli.cpp
+               src/core/cbo07_regime_prediction.cpp
+               src/core/cbo07_regime_table_fit_decode.cpp
+               src/core/cbo07_regime_table.cpp
+               src/core/trace_cost_plan_decode.cpp
+               src/core/trace_cost_plan_replay.cpp
+               src/core/trace_stats_replay.cpp
+               src/core/expert_stats.cpp
+               src/core/expert_cost_estimator.cpp
+               src/core/expert_cbo_wiring.cpp
+               src/core/expert_placement_planner.cpp
+               src/core/system_stats.cpp
+               src/core/placement_ablation_fit.cpp
+               src/core/placement_ablation.cpp
+               src/core/trace_replay.cpp
+               src/core/trace_replay_fixture.cpp
+               src/core/cbo07_trace_fixture.cpp
+               src/core/trace_event_codec.cpp)
+target_include_directories(cbo07_regime_prediction_cli PRIVATE include)
+target_link_libraries(cbo07_regime_prediction_cli PRIVATE model_file warnings)
+basalt_embed_manifest(cbo07_regime_prediction_cli)
+
+# CBO-07 Stage C2 raw-plan prediction CLI end-to-end fixture/negative test (CPU only)
+add_executable(cbo07_regime_prediction_cli_test
+               tests/core/cbo07_regime_prediction_cli_test.cpp
+               src/core/cbo07_regime_prediction.cpp
+               src/core/cbo07_regime_table.cpp
+               src/core/placement_ablation_fit.cpp
+               src/core/placement_ablation.cpp
+               src/core/trace_replay.cpp
+               src/core/trace_replay_fixture.cpp
+               src/core/cbo07_trace_fixture.cpp
+               src/core/trace_event_codec.cpp
+               src/core/trace_cost_plan_replay.cpp
+               src/core/trace_stats_replay.cpp
+               src/core/expert_stats.cpp
+               src/core/expert_cost_estimator.cpp
+               src/core/expert_cbo_wiring.cpp
+               src/core/expert_placement_planner.cpp
+               src/core/system_stats.cpp)
+target_include_directories(cbo07_regime_prediction_cli_test PRIVATE include)
+target_link_libraries(cbo07_regime_prediction_cli_test PRIVATE model_file warnings Threads::Threads)
+target_compile_definitions(cbo07_regime_prediction_cli_test PRIVATE BASALT_TEST_TMPDIR="${CMAKE_CURRENT_BINARY_DIR}")
+add_dependencies(cbo07_regime_prediction_cli_test cbo07_regime_prediction_cli)
+basalt_embed_manifest(cbo07_regime_prediction_cli_test)
+basalt_cpu_test(NAME cbo07_regime_prediction_cli_test COMMAND cbo07_regime_prediction_cli_test $<TARGET_FILE:cbo07_regime_prediction_cli>)
+set_tests_properties(cbo07_regime_prediction_cli_test PROPERTIES TIMEOUT 120)
+
+# CBO-06 host-only Qwen4 measured-cost canonical report renderer (CPU only)
+add_executable(qwen4_measured_cost_report_test tests/core/qwen4_measured_cost_report_test.cpp
+               src/core/qwen4_measured_cost_report.cpp src/core/qwen4_measured_cost.cpp
+               src/core/qwen4_tier_adapter.cpp src/core/expert_placement_planner.cpp
+               src/core/expert_cost_estimator.cpp src/core/expert_cbo_wiring.cpp
+               src/core/system_stats.cpp src/core/expert_stats.cpp)
+target_include_directories(qwen4_measured_cost_report_test PRIVATE include)
+target_link_libraries(qwen4_measured_cost_report_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(qwen4_measured_cost_report_test)
+basalt_cpu_test(NAME qwen4_measured_cost_report_test COMMAND qwen4_measured_cost_report_test)
+set_tests_properties(qwen4_measured_cost_report_test PROPERTIES TIMEOUT 60)
+
+# CBO-06 host-only Qwen4 measured-cost bounded input codec (CPU only)
+add_executable(qwen4_measured_cost_input_test tests/core/qwen4_measured_cost_input_test.cpp
+               src/core/qwen4_measured_cost_input.cpp src/core/qwen4_measured_cost.cpp
+               src/core/qwen4_tier_adapter.cpp src/core/expert_placement_planner.cpp
+               src/core/expert_cost_estimator.cpp src/core/expert_cbo_wiring.cpp
+               src/core/system_stats.cpp src/core/expert_stats.cpp)
+target_include_directories(qwen4_measured_cost_input_test PRIVATE include)
+target_link_libraries(qwen4_measured_cost_input_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(qwen4_measured_cost_input_test)
+basalt_cpu_test(NAME qwen4_measured_cost_input_test COMMAND qwen4_measured_cost_input_test)
+set_tests_properties(qwen4_measured_cost_input_test PROPERTIES TIMEOUT 60)
+
+# CBO-06 Stage I2 host-only Qwen4 measured-cost bounded CLI (CPU only)
+add_executable(qwen4_measured_cost_cli
+               src/core/qwen4_measured_cost_cli.cpp
+               src/core/qwen4_measured_cost_input.cpp
+               src/core/qwen4_measured_cost_report.cpp
+               src/core/qwen4_measured_cost.cpp
+               src/core/qwen4_tier_adapter.cpp
+               src/core/expert_placement_planner.cpp
+               src/core/expert_cost_estimator.cpp
+               src/core/expert_cbo_wiring.cpp
+               src/core/system_stats.cpp
+               src/core/expert_stats.cpp
+               src/core/stats_snapshot_codec.cpp)
+target_include_directories(qwen4_measured_cost_cli PRIVATE include)
+target_link_libraries(qwen4_measured_cost_cli PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(qwen4_measured_cost_cli)
+
+# CBO-06 Stage I2 Qwen4 measured-cost CLI end-to-end fixture/negative test (CPU only)
+add_executable(qwen4_measured_cost_cli_test
+               tests/core/qwen4_measured_cost_cli_test.cpp
+               src/core/qwen4_measured_cost_input.cpp
+               src/core/qwen4_measured_cost_report.cpp
+               src/core/qwen4_measured_cost.cpp
+               src/core/qwen4_tier_adapter.cpp
+               src/core/expert_placement_planner.cpp
+               src/core/expert_cost_estimator.cpp
+               src/core/expert_cbo_wiring.cpp
+               src/core/system_stats.cpp
+               src/core/expert_stats.cpp
+               src/core/stats_snapshot_codec.cpp)
+target_include_directories(qwen4_measured_cost_cli_test PRIVATE include)
+target_link_libraries(qwen4_measured_cost_cli_test PRIVATE warnings Threads::Threads)
+target_compile_definitions(qwen4_measured_cost_cli_test PRIVATE BASALT_TEST_TMPDIR="${CMAKE_CURRENT_BINARY_DIR}")
+add_dependencies(qwen4_measured_cost_cli_test qwen4_measured_cost_cli)
+basalt_embed_manifest(qwen4_measured_cost_cli_test)
+basalt_cpu_test(NAME qwen4_measured_cost_cli_test COMMAND qwen4_measured_cost_cli_test $<TARGET_FILE:qwen4_measured_cost_cli>)
+set_tests_properties(qwen4_measured_cost_cli_test PROPERTIES TIMEOUT 120)
+
+# CBO-03 host-only dry calibration sample builder CLI (CPU only)
+add_executable(cbo03_dry_calibration_cli
+               src/core/cbo03_dry_calibration_cli.cpp
+               src/core/cbo03_dry_calibration.cpp
+               src/core/system_stats.cpp
+               src/core/stats_snapshot_codec.cpp)
+target_include_directories(cbo03_dry_calibration_cli PRIVATE include)
+target_link_libraries(cbo03_dry_calibration_cli PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(cbo03_dry_calibration_cli)
+
+# CBO-03 dry calibration CLI end-to-end synthetic/negative test (CPU only)
+add_executable(cbo03_dry_calibration_cli_test
+               tests/core/cbo03_dry_calibration_cli_test.cpp
+               src/core/cbo03_dry_calibration.cpp
+               src/core/system_stats.cpp
+               src/core/stats_snapshot_codec.cpp)
+target_include_directories(cbo03_dry_calibration_cli_test PRIVATE include)
+target_link_libraries(cbo03_dry_calibration_cli_test PRIVATE warnings Threads::Threads)
+target_compile_definitions(cbo03_dry_calibration_cli_test PRIVATE BASALT_TEST_TMPDIR="${CMAKE_CURRENT_BINARY_DIR}")
+add_dependencies(cbo03_dry_calibration_cli_test cbo03_dry_calibration_cli)
+basalt_embed_manifest(cbo03_dry_calibration_cli_test)
+basalt_cpu_test(NAME cbo03_dry_calibration_cli_test COMMAND cbo03_dry_calibration_cli_test $<TARGET_FILE:cbo03_dry_calibration_cli>)
+set_tests_properties(cbo03_dry_calibration_cli_test PROPERTIES TIMEOUT 120)
+
+# CBO-09 host-only pure residency read adapter tests (CPU only)
+add_executable(residency_read_adapter_test tests/core/residency_read_adapter_test.cpp
+               src/core/residency_read_adapter.cpp)
+target_include_directories(residency_read_adapter_test PRIVATE include)
+target_link_libraries(residency_read_adapter_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(residency_read_adapter_test)
+basalt_cpu_test(NAME residency_read_adapter_test COMMAND residency_read_adapter_test)
+set_tests_properties(residency_read_adapter_test PROPERTIES TIMEOUT 60)
+
+# CBO-08 host-only pure shadow contract validator + canonical explain renderer tests (CPU only)
+add_executable(cbo08_shadow_contract_test tests/core/cbo08_shadow_contract_test.cpp
+               src/core/cbo08_shadow_contract.cpp
+               src/core/expert_cost_estimator.cpp src/core/system_stats.cpp)
+target_include_directories(cbo08_shadow_contract_test PRIVATE include)
+target_link_libraries(cbo08_shadow_contract_test PRIVATE warnings Threads::Threads)
+basalt_embed_manifest(cbo08_shadow_contract_test)
+basalt_cpu_test(NAME cbo08_shadow_contract_test COMMAND cbo08_shadow_contract_test)
+set_tests_properties(cbo08_shadow_contract_test PROPERTIES TIMEOUT 60)
