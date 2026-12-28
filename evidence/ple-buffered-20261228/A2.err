@@ -1,0 +1,11 @@
+basalt-bench: starting /srv/llm-tools/basalt-hy41-upstream/bin/basalt.baseline-7dba4eec8 (log: /tmp/opencode/ple-matrix/final-evidence/logs-A2/engine.log)
+basalt-bench: loading 144.4 GiB
+basalt-bench: loading 38.9 / 144.4 GiB (26%)
+basalt-bench: loading 75.2 / 144.4 GiB (52%)
+basalt-bench: loading 101.1 / 144.4 GiB (69%)
+basalt-bench: loading 124.9 / 144.4 GiB (86%)
+basalt-bench: loading weights 144.4 / 144.4 GiB done (49 s)
+basalt-bench: engine ready in 58 s
+  run 1 conv    159.0 tok/s, 1200 tokens
+  run 1 struct  329.6 tok/s, 6461 tokens
+  run 1 prose   109.3 tok/s, 1200 tokens

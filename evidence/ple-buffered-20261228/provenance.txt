@@ -1,0 +1,9 @@
+[2026-12-28T03:53:59+00:00] PROVENANCE
+54698f07fe3abbfaadafa387c26353d7bb7d72485e677f838a72f594c032da99  /srv/llm-tools/basalt-hy41-upstream/bin/basalt.baseline-7dba4eec8
+4c3f8f02844430f0530f4e7996c52a5dc8a6feb120ac9e4bbea2996c0cd7787e  /srv/llm-tools/basalt-hy41-upstream/bin/basalt.buffered-20261228-head870f
+141c7029b301cd2e1d49225366413461363c7e835b4f6e9d7ff1423d2ff6ce87  /srv/llm-tools/basalt-hy41-upstream/bin/basalt-bench.current
+PACK=/srv/pack-ext4/Hy4.1-flash-NVFP4.basalt
+            Current Power Limit                        : 450.00 W
+        Current Power Limit                            : N/A
+            Current Power Limit                        : 115.00 W
+        Current Power Limit                            : N/A
