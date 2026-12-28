@@ -1,0 +1,5 @@
+base_direct_1	/srv/llm-tools/basalt-hy41-upstream/bin/basalt	--ple-io direct	0	109
+cand_buffered_1	/srv/llm-tools/basalt-hy41-upstream/bin/basalt.buffered-v3-20261228	--ple-io buffered --ple-row-cache 0	0	110
+cand_buffered_2	/srv/llm-tools/basalt-hy41-upstream/bin/basalt.buffered-v3-20261228	--ple-io buffered --ple-row-cache 0	0	108
+base_direct_2	/srv/llm-tools/basalt-hy41-upstream/bin/basalt	--ple-io direct	0	111
+cand_direct_1	/srv/llm-tools/basalt-hy41-upstream/bin/basalt.buffered-v3-20261228	--ple-io direct	0	110

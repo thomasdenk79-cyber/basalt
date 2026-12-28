@@ -1,0 +1,333 @@
+basalt: system: Linux, CUDA driver 13.5 / runtime 13.5
+basalt: gpus: RTX PRO 6000 Blackwell Workstation Edition (nvidia-smi 0)
+basalt load: planning
+basalt hy4flash: drafter: 5 layers reading target layers 25..41, 0.56 GiB on the GPU (Q8_0 and Q4_0 projections)
+basalt hy4flash: 1255 dense tensors, 6.64 GiB on the GPU
+basalt hy4flash: VRAM reserve: 512 MiB (the model's default)
+basalt: expert pool: comparing 7 and 11 workers over 128 warm-up and 1024 measured CPU decode batches
+basalt generate: RAM floor 4.0 GiB of 79.2 GiB free
+basalt hy4flash: expert homes of 512 per layer: main card 512, second card 0, RAM 0, file 0; main card copies 0 (88462 MiB free as the tier opened)
+basalt hy4flash: VRAM expert tier 77.84 GiB, 512 of 512 experts per layer (100%); CPU pool 11 workers
+basalt hy4flash: a slot's drafter takes 28 MiB, its rings 29 MiB
+basalt load: total 91702949332
+basalt load: weights 0 91702949332
+basalt load: share cuda0 0 91308553684
+basalt load: share ram 0 394395648
+basalt load: stages cuda0, ram
+basalt load: into cuda0
+basalt load: share ram 394395648 394395648
+basalt load: weights 897137312 91702949332
+basalt load: share cuda0 502741664 91308553684
+basalt load: weights 1534765920 91702949332
+basalt load: share cuda0 1140370272 91308553684
+basalt load: weights 2297756784 91702949332
+basalt load: share cuda0 1903361136 91308553684
+basalt load: weights 3041597040 91702949332
+basalt load: share cuda0 2647201392 91308553684
+basalt load: weights 3768266560 91702949332
+basalt load: share cuda0 3373870912 91308553684
+basalt load: weights 4475406600 91702949332
+basalt load: share cuda0 4081010952 91308553684
+basalt load: weights 5204429328 91702949332
+basalt load: share cuda0 4810033680 91308553684
+basalt load: weights 5913289712 91702949332
+basalt load: share cuda0 5518894064 91308553684
+basalt load: weights 6657282432 91702949332
+basalt load: share cuda0 6262886784 91308553684
+basalt load: weights 7228496160 91702949332
+basalt load: share cuda0 6834100512 91308553684
+basalt load: weights 7573979444 91702949332
+basalt load: share cuda0 7179583796 91308553684
+basalt load: weights 7922416308 91702949332
+basalt load: share cuda0 7528020660 91308553684
+basalt load: weights 8453380852 91702949332
+basalt load: share cuda0 8058985204 91308553684
+basalt load: weights 9162057236 91702949332
+basalt load: share cuda0 8767661588 91308553684
+basalt load: weights 9874714948 91702949332
+basalt load: share cuda0 9480319300 91308553684
+basalt load: weights 10583391332 91702949332
+basalt load: share cuda0 10188995684 91308553684
+basalt load: weights 11292067716 91702949332
+basalt load: share cuda0 10897672068 91308553684
+basalt load: weights 12004725428 91702949332
+basalt load: share cuda0 11610329780 91308553684
+basalt load: weights 12709420484 91702949332
+basalt load: share cuda0 12315024836 91308553684
+basalt load: weights 13418096868 91702949332
+basalt load: share cuda0 13023701220 91308553684
+basalt load: weights 14126773252 91702949332
+basalt load: share cuda0 13732377604 91308553684
+basalt load: weights 14835449636 91702949332
+basalt load: share cuda0 14441053988 91308553684
+basalt load: weights 15544126020 91702949332
+basalt load: share cuda0 15149730372 91308553684
+basalt load: weights 16256783732 91702949332
+basalt load: share cuda0 15862388084 91308553684
+basalt load: weights 16969441444 91702949332
+basalt load: share cuda0 16575045796 91308553684
+basalt load: weights 17674136500 91702949332
+basalt load: share cuda0 17279740852 91308553684
+basalt load: weights 18382812884 91702949332
+basalt load: share cuda0 17988417236 91308553684
+basalt load: weights 19091489268 91702949332
+basalt load: share cuda0 18697093620 91308553684
+basalt load: weights 19800165652 91702949332
+basalt load: share cuda0 19405770004 91308553684
+basalt load: weights 20500879380 91702949332
+basalt load: share cuda0 20106483732 91308553684
+basalt load: weights 21213537092 91702949332
+basalt load: share cuda0 20819141444 91308553684
+basalt load: weights 21918232148 91702949332
+basalt load: share cuda0 21523836500 91308553684
+basalt load: weights 22630889860 91702949332
+basalt load: share cuda0 22236494212 91308553684
+basalt load: weights 23339566244 91702949332
+basalt load: share cuda0 22945170596 91308553684
+basalt load: weights 24052223956 91702949332
+basalt load: share cuda0 23657828308 91308553684
+basalt load: weights 24760900340 91702949332
+basalt load: share cuda0 24366504692 91308553684
+basalt load: weights 25469576724 91702949332
+basalt load: share cuda0 25075181076 91308553684
+basalt load: weights 26174271780 91702949332
+basalt load: share cuda0 25779876132 91308553684
+basalt load: weights 26886929492 91702949332
+basalt load: share cuda0 26492533844 91308553684
+basalt load: weights 27595605876 91702949332
+basalt load: share cuda0 27201210228 91308553684
+basalt load: weights 28304282260 91702949332
+basalt load: share cuda0 27909886612 91308553684
+basalt load: weights 29012958644 91702949332
+basalt load: share cuda0 28618562996 91308553684
+basalt load: weights 29717653700 91702949332
+basalt load: share cuda0 29323258052 91308553684
+basalt load: weights 30422348756 91702949332
+basalt load: share cuda0 30027953108 91308553684
+basalt load: weights 31135006468 91702949332
+basalt load: share cuda0 30740610820 91308553684
+basalt load: weights 31839701524 91702949332
+basalt load: share cuda0 31445305876 91308553684
+basalt load: weights 32548377908 91702949332
+basalt load: share cuda0 32153982260 91308553684
+basalt load: weights 33253072964 91702949332
+basalt load: share cuda0 32858677316 91308553684
+basalt load: weights 33961749348 91702949332
+basalt load: share cuda0 33567353700 91308553684
+basalt load: weights 34666444404 91702949332
+basalt load: share cuda0 34272048756 91308553684
+basalt load: weights 35375120788 91702949332
+basalt load: share cuda0 34980725140 91308553684
+basalt load: weights 36079815844 91702949332
+basalt load: share cuda0 35685420196 91308553684
+basalt load: weights 36788492228 91702949332
+basalt load: share cuda0 36394096580 91308553684
+basalt load: weights 37497168612 91702949332
+basalt load: share cuda0 37102772964 91308553684
+basalt load: weights 38209826324 91702949332
+basalt load: share cuda0 37815430676 91308553684
+basalt load: weights 38918502708 91702949332
+basalt load: share cuda0 38524107060 91308553684
+basalt load: weights 39627179092 91702949332
+basalt load: share cuda0 39232783444 91308553684
+basalt load: weights 40335855476 91702949332
+basalt load: share cuda0 39941459828 91308553684
+basalt load: weights 41040550532 91702949332
+basalt load: share cuda0 40646154884 91308553684
+basalt load: weights 41749226916 91702949332
+basalt load: share cuda0 41354831268 91308553684
+basalt load: weights 42453921972 91702949332
+basalt load: share cuda0 42059526324 91308553684
+basalt load: weights 43170561012 91702949332
+basalt load: share cuda0 42776165364 91308553684
+basalt load: weights 43879237396 91702949332
+basalt load: share cuda0 43484841748 91308553684
+basalt load: weights 44587913780 91702949332
+basalt load: share cuda0 44193518132 91308553684
+basalt load: weights 45296590164 91702949332
+basalt load: share cuda0 44902194516 91308553684
+basalt load: weights 46009247876 91702949332
+basalt load: share cuda0 45614852228 91308553684
+basalt load: weights 46713942932 91702949332
+basalt load: share cuda0 46319547284 91308553684
+basalt load: weights 47426600644 91702949332
+basalt load: share cuda0 47032204996 91308553684
+basalt load: weights 48139258356 91702949332
+basalt load: share cuda0 47744862708 91308553684
+basalt load: weights 48847934740 91702949332
+basalt load: share cuda0 48453539092 91308553684
+basalt load: weights 49512816516 91702949332
+basalt load: share cuda0 49118420868 91308553684
+basalt load: weights 50229455556 91702949332
+basalt load: share cuda0 49835059908 91308553684
+basalt load: weights 50934150612 91702949332
+basalt load: share cuda0 50539754964 91308553684
+basalt load: weights 51642826996 91702949332
+basalt load: share cuda0 51248431348 91308553684
+basalt load: weights 52351503380 91702949332
+basalt load: share cuda0 51957107732 91308553684
+basalt load: weights 53056198436 91702949332
+basalt load: share cuda0 52661802788 91308553684
+basalt load: weights 53764874820 91702949332
+basalt load: share cuda0 53370479172 91308553684
+basalt load: weights 54473551204 91702949332
+basalt load: share cuda0 54079155556 91308553684
+basalt load: weights 55182227588 91702949332
+basalt load: share cuda0 54787831940 91308553684
+basalt load: weights 55890903972 91702949332
+basalt load: share cuda0 55496508324 91308553684
+basalt load: weights 56599580356 91702949332
+basalt load: share cuda0 56205184708 91308553684
+basalt load: weights 57312238068 91702949332
+basalt load: share cuda0 56917842420 91308553684
+basalt load: weights 58024895780 91702949332
+basalt load: share cuda0 57630500132 91308553684
+basalt load: weights 58729590836 91702949332
+basalt load: share cuda0 58335195188 91308553684
+basalt load: weights 59438267220 91702949332
+basalt load: share cuda0 59043871572 91308553684
+basalt load: weights 60146943604 91702949332
+basalt load: share cuda0 59752547956 91308553684
+basalt load: weights 60855619988 91702949332
+basalt load: share cuda0 60461224340 91308553684
+basalt load: weights 61564296372 91702949332
+basalt load: share cuda0 61169900724 91308553684
+basalt load: weights 62276954084 91702949332
+basalt load: share cuda0 61882558436 91308553684
+basalt load: weights 62985630468 91702949332
+basalt load: share cuda0 62591234820 91308553684
+basalt load: weights 63694306852 91702949332
+basalt load: share cuda0 63299911204 91308553684
+basalt load: weights 64399001908 91702949332
+basalt load: share cuda0 64004606260 91308553684
+basalt load: weights 65111659620 91702949332
+basalt load: share cuda0 64717263972 91308553684
+basalt load: weights 65812373348 91702949332
+basalt load: share cuda0 65417977700 91308553684
+basalt load: weights 66529012388 91702949332
+basalt load: share cuda0 66134616740 91308553684
+basalt load: weights 67241670100 91702949332
+basalt load: share cuda0 66847274452 91308553684
+basalt load: weights 67946365156 91702949332
+basalt load: share cuda0 67551969508 91308553684
+basalt load: weights 68655041540 91702949332
+basalt load: share cuda0 68260645892 91308553684
+basalt load: weights 69363717924 91702949332
+basalt load: share cuda0 68969322276 91308553684
+basalt load: weights 70072394308 91702949332
+basalt load: share cuda0 69677998660 91308553684
+basalt load: weights 70785052020 91702949332
+basalt load: share cuda0 70390656372 91308553684
+basalt load: weights 71493728404 91702949332
+basalt load: share cuda0 71099332756 91308553684
+basalt load: weights 72202404788 91702949332
+basalt load: share cuda0 71808009140 91308553684
+basalt load: weights 72907099844 91702949332
+basalt load: share cuda0 72512704196 91308553684
+basalt load: weights 73619757556 91702949332
+basalt load: share cuda0 73225361908 91308553684
+basalt load: weights 74328433940 91702949332
+basalt load: share cuda0 73934038292 91308553684
+basalt load: weights 75041091652 91702949332
+basalt load: share cuda0 74646696004 91308553684
+basalt load: weights 75749768036 91702949332
+basalt load: share cuda0 75355372388 91308553684
+basalt load: weights 76458444420 91702949332
+basalt load: share cuda0 76064048772 91308553684
+basalt load: weights 77163139476 91702949332
+basalt load: share cuda0 76768743828 91308553684
+basalt load: weights 77871815860 91702949332
+basalt load: share cuda0 77477420212 91308553684
+basalt load: weights 78580492244 91702949332
+basalt load: share cuda0 78186096596 91308553684
+basalt load: weights 79293149956 91702949332
+basalt load: share cuda0 78898754308 91308553684
+basalt load: weights 79997845012 91702949332
+basalt load: share cuda0 79603449364 91308553684
+basalt load: weights 80706521396 91702949332
+basalt load: share cuda0 80312125748 91308553684
+basalt load: weights 81415197780 91702949332
+basalt load: share cuda0 81020802132 91308553684
+basalt load: weights 82127855492 91702949332
+basalt load: share cuda0 81733459844 91308553684
+basalt load: weights 82832550548 91702949332
+basalt load: share cuda0 82438154900 91308553684
+basalt load: weights 83545208260 91702949332
+basalt load: share cuda0 83150812612 91308553684
+basalt load: weights 84253884644 91702949332
+basalt load: share cuda0 83859488996 91308553684
+basalt load: weights 84958579700 91702949332
+basalt load: share cuda0 84564184052 91308553684
+basalt load: weights 85667256084 91702949332
+basalt load: share cuda0 85272860436 91308553684
+basalt load: weights 86379913796 91702949332
+basalt load: share cuda0 85985518148 91308553684
+basalt load: weights 87084608852 91702949332
+basalt load: share cuda0 86690213204 91308553684
+basalt load: weights 87793285236 91702949332
+basalt load: share cuda0 87398889588 91308553684
+basalt load: weights 88497980292 91702949332
+basalt load: share cuda0 88103584644 91308553684
+basalt load: weights 89206656676 91702949332
+basalt load: share cuda0 88812261028 91308553684
+basalt load: weights 89915333060 91702949332
+basalt load: share cuda0 89520937412 91308553684
+basalt load: weights 90620028116 91702949332
+basalt load: share cuda0 90225632468 91308553684
+basalt load: weights 91328704500 91702949332
+basalt load: share cuda0 90934308852 91308553684
+basalt load: share cuda0 91308553684 91308553684
+basalt load: into ram
+basalt loader: the cards' share is read (86.51 GiB in 32.7 s); RAM next
+basalt hy4flash: RAM expert tier 0.0 GiB (0 of 512 experts per layer) loaded in 32.9 s
+basalt load: weights 91702949332 91702949332
+basalt serve: checkpoint pool: 9 checkpoints of 28.6 MiB and one for a save, 286 MiB page-locked
+basalt serve: 8646 MiB of VRAM free with everything loaded
+basalt hy4flash: open_prompt 2 ms
+basalt hy4flash: prompt time: 35 ms queued ahead of the MoE (attention, dense), 18 ms in the MoE (0 ms sorting the pairs, 18 ms issuing the launches), 30 ms in the Engram's host step (30 ms waiting for rows, 0 ms normalizing); host time in attention() 12 ms, in ffn() 63 ms, issuing the ring copies 0 ms; expert rows on the second card 0, on the CPU 0
+basalt hy4flash: prompt experts: staged from the card 0, from RAM over the bus 0, from the second card 0, on the CPU 0 (its thread 0 ms, waited for 0 ms), second card's share waited for 0 ms, the stream after the launches 0 ms
+basalt batch: slot 0 takes 48 tokens (copied in 0.1 ms)
+basalt serve: prompt 48 tokens = 0 reused + 48 read in 113 ms (423.0 tok/s), net read in 113 ms (423.0 tok/s), 1200 generated in 8683 ms (138.2 tok/s), drafts accepted 718 of 1188, 1 checkpoints
+basalt serve: decode expert cache hit rate: 100.0% (770307 hits / 770307 lookups)
+basalt serve: conversation cache: the outgoing conversation of 1247 tokens went to RAM (68 MiB) in 20 ms
+basalt hy4flash: turn decode hits: first 32 tokens 100.0% (15854 lookups), later 100.0% (753797 lookups)
+basalt hy4flash: open_prompt 2 ms
+basalt hy4flash: prompt time: 67 ms queued ahead of the MoE (attention, dense), 13 ms in the MoE (0 ms sorting the pairs, 13 ms issuing the launches), 75 ms in the Engram's host step (74 ms waiting for rows, 0 ms normalizing); host time in attention() 3 ms, in ffn() 82 ms, issuing the ring copies 0 ms; expert rows on the second card 0, on the CPU 0
+basalt hy4flash: prompt experts: staged from the card 0, from RAM over the bus 0, from the second card 0, on the CPU 0 (its thread 0 ms, waited for 0 ms), second card's share waited for 0 ms, the stream after the launches 0 ms
+basalt batch: slot 0 takes 108 tokens (copied in 0.0 ms)
+basalt serve: prompt 108 tokens = 0 reused + 108 read in 187 ms (576.3 tok/s), net read in 167 ms (645.1 tok/s), 6461 generated in 19942 ms (324.0 tok/s), drafts accepted 5646 of 5693, 1 checkpoints
+basalt serve: decode expert cache hit rate: 100.0% (2837149 hits / 2837149 lookups)
+basalt serve: conversation cache: the outgoing conversation of 6568 tokens went to RAM (115 MiB) in 37 ms
+basalt hy4flash: turn decode hits: first 32 tokens 100.0% (14678 lookups), later 100.0% (2821815 lookups)
+basalt hy4flash: open_prompt 2 ms
+basalt hy4flash: prompt time: 30 ms queued ahead of the MoE (attention, dense), 11 ms in the MoE (0 ms sorting the pairs, 10 ms issuing the launches), 4 ms in the Engram's host step (4 ms waiting for rows, 0 ms normalizing); host time in attention() 3 ms, in ffn() 42 ms, issuing the ring copies 0 ms; expert rows on the second card 0, on the CPU 0
+basalt hy4flash: prompt experts: staged from the card 0, from RAM over the bus 0, from the second card 0, on the CPU 0 (its thread 0 ms, waited for 0 ms), second card's share waited for 0 ms, the stream after the launches 0 ms
+basalt batch: slot 0 takes 31 tokens (copied in 0.0 ms)
+basalt serve: prompt 31 tokens = 0 reused + 31 read in 94 ms (329.3 tok/s), net read in 55 ms (560.5 tok/s), 1200 generated in 10130 ms (118.5 tok/s), drafts accepted 489 of 1006, 1 checkpoints
+basalt serve: decode expert cache hit rate: 100.0% (838576 hits / 838576 lookups)
+basalt serve: conversation cache: the outgoing conversation of 1230 tokens went to RAM (68 MiB) in 19 ms
+basalt hy4flash: turn decode hits: first 32 tokens 100.0% (15620 lookups), later 100.0% (822300 lookups)
+basalt hy4flash: open_prompt 2 ms
+basalt hy4flash: prompt time: 48 ms queued ahead of the MoE (attention, dense), 10 ms in the MoE (0 ms sorting the pairs, 9 ms issuing the launches), 0 ms in the Engram's host step (0 ms waiting for rows, 0 ms normalizing); host time in attention() 2 ms, in ffn() 59 ms, issuing the ring copies 0 ms; expert rows on the second card 0, on the CPU 0
+basalt hy4flash: prompt experts: staged from the card 0, from RAM over the bus 0, from the second card 0, on the CPU 0 (its thread 0 ms, waited for 0 ms), second card's share waited for 0 ms, the stream after the launches 0 ms
+basalt batch: slot 0 takes 48 tokens (copied in 0.0 ms)
+basalt serve: prompt 48 tokens = 0 reused + 48 read in 86 ms (558.4 tok/s), net read in 67 ms (714.8 tok/s), 1200 generated in 7471 ms (160.6 tok/s), drafts accepted 724 of 1170, 1 checkpoints
+basalt serve: decode expert cache hit rate: 100.0% (756836 hits / 756836 lookups)
+basalt serve: conversation cache: the outgoing conversation of 1247 tokens went to RAM (68 MiB) in 19 ms
+basalt hy4flash: turn decode hits: first 32 tokens 100.0% (15410 lookups), later 100.0% (740770 lookups)
+basalt hy4flash: open_prompt 2 ms
+basalt hy4flash: prompt time: 73 ms queued ahead of the MoE (attention, dense), 13 ms in the MoE (0 ms sorting the pairs, 12 ms issuing the launches), 1 ms in the Engram's host step (1 ms waiting for rows, 0 ms normalizing); host time in attention() 2 ms, in ffn() 87 ms, issuing the ring copies 0 ms; expert rows on the second card 0, on the CPU 0
+basalt hy4flash: prompt experts: staged from the card 0, from RAM over the bus 0, from the second card 0, on the CPU 0 (its thread 0 ms, waited for 0 ms), second card's share waited for 0 ms, the stream after the launches 0 ms
+basalt batch: slot 0 takes 108 tokens (copied in 0.0 ms)
+basalt serve: prompt 108 tokens = 0 reused + 108 read in 117 ms (924.1 tok/s), net read in 98 ms (1103.0 tok/s), 6461 generated in 19675 ms (328.4 tok/s), drafts accepted 5647 of 5685, 1 checkpoints
+basalt serve: decode expert cache hit rate: 100.0% (2833436 hits / 2833436 lookups)
+basalt serve: conversation cache: the outgoing conversation of 6568 tokens went to RAM (115 MiB) in 38 ms
+basalt hy4flash: turn decode hits: first 32 tokens 100.0% (14678 lookups), later 100.0% (2818102 lookups)
+basalt hy4flash: open_prompt 2 ms
+basalt hy4flash: prompt time: 36 ms queued ahead of the MoE (attention, dense), 7 ms in the MoE (0 ms sorting the pairs, 7 ms issuing the launches), 0 ms in the Engram's host step (0 ms waiting for rows, 0 ms normalizing); host time in attention() 2 ms, in ffn() 45 ms, issuing the ring copies 0 ms; expert rows on the second card 0, on the CPU 0
+basalt hy4flash: prompt experts: staged from the card 0, from RAM over the bus 0, from the second card 0, on the CPU 0 (its thread 0 ms, waited for 0 ms), second card's share waited for 0 ms, the stream after the launches 0 ms
+basalt batch: slot 0 takes 31 tokens (copied in 0.0 ms)
+basalt serve: prompt 31 tokens = 0 reused + 31 read in 90 ms (344.1 tok/s), net read in 51 ms (604.4 tok/s), 1200 generated in 9875 ms (121.5 tok/s), drafts accepted 499 of 1058, 1 checkpoints
+basalt serve: decode expert cache hit rate: 100.0% (850357 hits / 850357 lookups)
+basalt hy4flash: TIER final: 8882725 lookups: 100.0% VRAM, 0.0% second card, 0.0% bus copy, 0.0% CPU (file 0.0%); promoted 0, dropped 0, bus 50%/50%, home claims 0
+basalt: expert pool: comparison unfinished at shutdown (0 of 1152 CPU decode batches)

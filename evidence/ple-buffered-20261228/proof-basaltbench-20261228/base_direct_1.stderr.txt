@@ -1,0 +1,13 @@
+basalt-bench: starting /srv/llm-tools/basalt-hy41-upstream/bin/basalt (log: /srv/ple-matrix-evidence/pr5134-base-vs-cand-20261228-224427/base_direct_1.logs/engine.log)
+basalt-bench: loading 85.4 GiB
+basalt-bench: loading 25.7 / 85.4 GiB (30%)
+basalt-bench: loading 52.1 / 85.4 GiB (61%)
+basalt-bench: loading 77.9 / 85.4 GiB (91%)
+basalt-bench: loading weights 85.4 / 85.4 GiB done (33 s)
+basalt-bench: engine ready in 33 s
+  run 1 conv    155.1 tok/s, 1200 tokens
+  run 1 struct  326.9 tok/s, 6461 tokens
+  run 1 prose   119.6 tok/s, 1200 tokens
+  run 2 conv    160.3 tok/s, 1200 tokens
+  run 2 struct  331.6 tok/s, 6461 tokens
+  run 2 prose   122.7 tok/s, 1200 tokens

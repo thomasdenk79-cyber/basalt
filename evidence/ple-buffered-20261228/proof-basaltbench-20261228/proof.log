@@ -1,0 +1,27 @@
+[2026-12-28T22:44:27+00:00] OUT=/srv/ple-matrix-evidence/pr5134-base-vs-cand-20261228-224427 bench=/srv/llm-tools/basalt-hy41-upstream/bin/basalt-bench.current pack=/srv/pack-ext4/Hy4.1-flash-NVFP4.basalt
+141c7029b301cd2e1d49225366413461363c7e835b4f6e9d7ff1423d2ff6ce87  /srv/llm-tools/basalt-hy41-upstream/bin/basalt-bench.current
+ce72bd226356d4003f09bd6d3b8ab9ffc61ec7cdb0475fb23623586e05cef81c  /srv/llm-tools/basalt-hy41-upstream/bin/basalt
+9a1ba072377e2a36c114fb24c06c1472a01a891cbd80363db0b563a47b82c43d  /srv/llm-tools/basalt-hy41-upstream/bin/basalt.buffered-v3-20261228
+-rw-rw-r-- 1 z000g9hu z000g9hu 148G Dec 27 23:18 /srv/pack-ext4/Hy4.1-flash-NVFP4.basalt
+hardware (measured before the engine starts)
+  CPU   13th Gen Intel Core i9-13950HX, 8 cores
+  RAM   read 50.2 GB/s
+[2026-12-28T22:44:29+00:00] prod active=inactive
+0, 2 MiB
+[2026-12-28T22:44:30+00:00] CELL_START tag=base_direct_1 engine=/srv/llm-tools/basalt-hy41-upstream/bin/basalt args=--ple-io direct
+[2026-12-28T22:46:19+00:00] CELL_END tag=base_direct_1 rc=0 wall_s=109
+[2026-12-28T22:46:19+00:00] CELL_START tag=cand_buffered_1 engine=/srv/llm-tools/basalt-hy41-upstream/bin/basalt.buffered-v3-20261228 args=--ple-io buffered --ple-row-cache 0
+[2026-12-28T22:48:09+00:00] CELL_END tag=cand_buffered_1 rc=0 wall_s=110
+[2026-12-28T22:48:09+00:00] CELL_START tag=cand_buffered_2 engine=/srv/llm-tools/basalt-hy41-upstream/bin/basalt.buffered-v3-20261228 args=--ple-io buffered --ple-row-cache 0
+[2026-12-28T22:49:57+00:00] CELL_END tag=cand_buffered_2 rc=0 wall_s=108
+[2026-12-28T22:49:57+00:00] CELL_START tag=base_direct_2 engine=/srv/llm-tools/basalt-hy41-upstream/bin/basalt args=--ple-io direct
+[2026-12-28T22:51:48+00:00] CELL_END tag=base_direct_2 rc=0 wall_s=111
+[2026-12-28T22:51:48+00:00] CELL_START tag=cand_direct_1 engine=/srv/llm-tools/basalt-hy41-upstream/bin/basalt.buffered-v3-20261228 args=--ple-io direct
+[2026-12-28T22:53:38+00:00] CELL_END tag=cand_direct_1 rc=0 wall_s=110
+[2026-12-28T22:53:38+00:00] PROOF_DONE cells:
+base_direct_1	/srv/llm-tools/basalt-hy41-upstream/bin/basalt	--ple-io direct	0	109
+cand_buffered_1	/srv/llm-tools/basalt-hy41-upstream/bin/basalt.buffered-v3-20261228	--ple-io buffered --ple-row-cache 0	0	110
+cand_buffered_2	/srv/llm-tools/basalt-hy41-upstream/bin/basalt.buffered-v3-20261228	--ple-io buffered --ple-row-cache 0	0	108
+base_direct_2	/srv/llm-tools/basalt-hy41-upstream/bin/basalt	--ple-io direct	0	111
+cand_direct_1	/srv/llm-tools/basalt-hy41-upstream/bin/basalt.buffered-v3-20261228	--ple-io direct	0	110
+[2026-12-28T22:53:38+00:00] RESTORE: starting basalt-hy41
