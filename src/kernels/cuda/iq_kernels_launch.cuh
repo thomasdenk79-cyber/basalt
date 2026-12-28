@@ -115,6 +115,11 @@ void launch_gu(dim3 grid, cudaStream_t s, const unsigned long long* grp_ptr, con
     }
     if constexpr (TG == 40) {   // HY4.1 Flash: 1536 / 64 = 24 blocks, four calls each
         if (!g_old_kernels && L.n_embd == 1536) {
+            if (rows2 && L.n_ff % 2 == 0) {
+                const dim3 g2((unsigned) ((L.n_ff + GU_ROWS - 1) / GU_ROWS), grid.y);
+                native_gu_rows2_kernel<40, 96><<<g2, 256, 0, s>>>(grp_ptr, grp_start, n_groups, ent_tok, X, L, gate, up);
+                return;
+            }
             native_gu_multi_kernel<40, false, 96><<<grid, 256, 0, s>>>(grp_ptr, grp_start, n_groups, ent_tok, X, L, gate, up);
             return;
         }

@@ -496,7 +496,8 @@ void grouped_impl(const NativeExpertLayout& L, const unsigned long long* grp_ptr
     const NativeExpertLayout& Lg = Lh;
     // For small resident groups the paired rows halve the gate/up grid. The PCIe grid strides over
     // groups and wide windows benefit from decoding the weights once for several entries.
-    const bool rows2 = Lg.n_embd == 2048 && Lg.n_ff == 512 && cap_entries <= 64 && grid_groups <= 0;
+    const bool rows2 = (Lg.n_embd == 2048 && Lg.n_ff == 512 && cap_entries <= 64 && grid_groups <= 0) ||
+                       (Lg.n_embd == 1536 && Lg.n_ff == 1536 && Lg.gu_type == 40 && cap_entries <= 16 && grid_groups <= 0);
     const dim3 ggu((unsigned) ((2 * Lg.n_ff + GU_ROWS - 1) / GU_ROWS), (unsigned) gy);
     if (g_exp_phase != 2) {
     if (ACT == Act::Relu2 && (L.up_type != L.gu_type || L.n_ff % 64 != 0)) {
