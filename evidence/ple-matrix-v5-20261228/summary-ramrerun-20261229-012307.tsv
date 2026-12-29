@@ -1,0 +1,9 @@
+llm	pack_file	gpu	storage	mode	rowcache	status	load_s_context	warmup_s	prefill_ms_median	c1_decode_tok_s_median	c1_e2e_agg_tok_s	c2_decode_tok_s_median	c2_e2e_agg_tok_s	c3_decode_tok_s_median	c3_e2e_agg_tok_s	c4_decode_tok_s_median	c4_e2e_agg_tok_s	repeated_prefill_ms	repeated_c1_decode_tok_s	repeated_c4_e2e_agg_tok_s	engram_resident_gib	engram_resident_pct	note	pack_file_gib
+Hy4.1-Flash-NVFP4	/srv/pack-ext4/Hy4.1-flash-NVFP4.basalt	0	ext4	ram	0	pass2_stable	59	181	444.1	162.188	52.435	75.801	53.042	40.481	58.542	66.320	60.777	6083	320.4	194.5	0.00	0.0	ok	147.856
+Hy4.1-Flash-NVFP4	/srv/pack-ext4/Hy4.1-flash-NVFP4.basalt	0	ext4	ram	0	pass1_warm	59	181	441.0	169.857	51.997	70.183	50.767	40.756	57.637	40.434	52.083				0.00	0.0	ok_pass1_evidence	147.856
+Hy4.1-Flash-NVFP4	/srv/engram-test/Hy4.1-flash-NVFP4.basalt	0	zfs	ram	0	pass2_stable	214	180	433.1	172.695	55.483	78.761	61.065	42.051	62.626	66.070	61.775	6000	334.4	199.4	0.00	0.0	ok	147.856
+Hy4.1-Flash-NVFP4	/srv/engram-test/Hy4.1-flash-NVFP4.basalt	0	zfs	ram	0	pass1_warm	214	180	445.3	164.132	51.517	85.886	58.609	42.072	58.557	65.347	57.492				0.00	0.0	ok_pass1_evidence	147.856
+Hy4.1-Flash-NVFP4	/srv/engram-test/Hy4.1-flash-NVFP4.basalt	0	zfs	ram	1048576	pass2_stable	165	180	436.4	186.051	55.394	72.600	62.318	44.479	64.590	71.303	61.291	6013	334.0	195.5	0.00	0.0	ok	147.856
+Hy4.1-Flash-NVFP4	/srv/engram-test/Hy4.1-flash-NVFP4.basalt	0	zfs	ram	1048576	pass1_warm	165	180	437.4	173.201	54.148	85.869	60.348	44.286	63.129	66.572	61.871				0.00	0.0	ok_pass1_evidence	147.856
+Hy4.1-Flash-NVFP4	/srv/pack-ext4/Hy4.1-flash-NVFP4.basalt	0	ext4	ram	1048576	pass2_stable	50	181	437.4	167.582	53.743	81.939	62.256	43.794	63.746	56.817	55.738	6033	333.9	196.0	0.02	0.0	ok	147.856
+Hy4.1-Flash-NVFP4	/srv/pack-ext4/Hy4.1-flash-NVFP4.basalt	0	ext4	ram	1048576	pass1_warm	50	181	437.0	175.329	53.528	78.910	59.612	43.478	60.041	75.920	60.374				0.02	0.0	ok_pass1_evidence	147.856

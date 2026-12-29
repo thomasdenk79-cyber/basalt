@@ -1,0 +1,7 @@
+ext4_buffered_rc0	/srv/pack-ext4/Hy4.1-flash-NVFP4.basalt	--ple-io buffered --ple-row-cache 0	0	109
+ext4_buffered_rc1m	/srv/pack-ext4/Hy4.1-flash-NVFP4.basalt	--ple-io buffered --ple-row-cache 1048576	0	108
+ext4_direct_rc1m	/srv/pack-ext4/Hy4.1-flash-NVFP4.basalt	--ple-io direct --ple-row-cache 1048576	0	110
+ext4_ram_rc0	/srv/pack-ext4/Hy4.1-flash-NVFP4.basalt	--ple-io ram --ple-row-cache 0	0	125
+zfs_buffered_rc0	/srv/engram-test/Hy4.1-flash-NVFP4.basalt	--ple-io buffered --ple-row-cache 0	0	324
+zfs_buffered_rc1m	/srv/engram-test/Hy4.1-flash-NVFP4.basalt	--ple-io buffered --ple-row-cache 1048576	0	222
+zfs_direct_rc1m	/srv/engram-test/Hy4.1-flash-NVFP4.basalt	--ple-io direct --ple-row-cache 1048576	0	224

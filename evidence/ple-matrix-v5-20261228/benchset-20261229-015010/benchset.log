@@ -1,0 +1,34 @@
+[2026-12-29T01:50:10+00:00] OUT=/srv/ple-matrix-evidence/basaltbench-matrix-v5-20261229-015010 bench=/srv/llm-tools/basalt-hy41-upstream/bin/basalt-bench.current engine=/srv/llm-tools/basalt-hy41-upstream/bin/basalt.buffered-v3-20261228
+141c7029b301cd2e1d49225366413461363c7e835b4f6e9d7ff1423d2ff6ce87  /srv/llm-tools/basalt-hy41-upstream/bin/basalt-bench.current
+9a1ba072377e2a36c114fb24c06c1472a01a891cbd80363db0b563a47b82c43d  /srv/llm-tools/basalt-hy41-upstream/bin/basalt.buffered-v3-20261228
+-rw-rw-r-- 1 z000g9hu z000g9hu 148G Dec 27 23:35 /srv/engram-test/Hy4.1-flash-NVFP4.basalt
+-rw-rw-r-- 1 z000g9hu z000g9hu 148G Dec 27 23:18 /srv/pack-ext4/Hy4.1-flash-NVFP4.basalt
+hardware (measured before the engine starts)
+  CPU   13th Gen Intel Core i9-13950HX, 8 cores
+  RAM   read 46.0 GB/s
+[2026-12-29T01:50:12+00:00] prod active=inactive
+0, 2 MiB
+[2026-12-29T01:50:12+00:00] CELL_START tag=ext4_buffered_rc0 pack=/srv/pack-ext4/Hy4.1-flash-NVFP4.basalt args=--ple-io buffered --ple-row-cache 0
+[2026-12-29T01:52:01+00:00] CELL_END tag=ext4_buffered_rc0 rc=0 wall_s=109
+[2026-12-29T01:52:01+00:00] CELL_START tag=ext4_buffered_rc1m pack=/srv/pack-ext4/Hy4.1-flash-NVFP4.basalt args=--ple-io buffered --ple-row-cache 1048576
+[2026-12-29T01:53:49+00:00] CELL_END tag=ext4_buffered_rc1m rc=0 wall_s=108
+[2026-12-29T01:53:49+00:00] CELL_START tag=ext4_direct_rc1m pack=/srv/pack-ext4/Hy4.1-flash-NVFP4.basalt args=--ple-io direct --ple-row-cache 1048576
+[2026-12-29T01:55:39+00:00] CELL_END tag=ext4_direct_rc1m rc=0 wall_s=110
+[2026-12-29T01:55:39+00:00] CELL_START tag=ext4_ram_rc0 pack=/srv/pack-ext4/Hy4.1-flash-NVFP4.basalt args=--ple-io ram --ple-row-cache 0
+[2026-12-29T01:57:44+00:00] CELL_END tag=ext4_ram_rc0 rc=0 wall_s=125
+[2026-12-29T01:57:44+00:00] CELL_START tag=zfs_buffered_rc0 pack=/srv/engram-test/Hy4.1-flash-NVFP4.basalt args=--ple-io buffered --ple-row-cache 0
+[2026-12-29T02:03:08+00:00] CELL_END tag=zfs_buffered_rc0 rc=0 wall_s=324
+[2026-12-29T02:03:08+00:00] CELL_START tag=zfs_buffered_rc1m pack=/srv/engram-test/Hy4.1-flash-NVFP4.basalt args=--ple-io buffered --ple-row-cache 1048576
+[2026-12-29T02:06:50+00:00] CELL_END tag=zfs_buffered_rc1m rc=0 wall_s=222
+[2026-12-29T02:06:50+00:00] CELL_START tag=zfs_direct_rc1m pack=/srv/engram-test/Hy4.1-flash-NVFP4.basalt args=--ple-io direct --ple-row-cache 1048576
+[2026-12-29T02:10:34+00:00] CELL_END tag=zfs_direct_rc1m rc=0 wall_s=224
+[2026-12-29T02:10:34+00:00] BENCHSET_DONE
+ext4_buffered_rc0	/srv/pack-ext4/Hy4.1-flash-NVFP4.basalt	--ple-io buffered --ple-row-cache 0	0	109
+ext4_buffered_rc1m	/srv/pack-ext4/Hy4.1-flash-NVFP4.basalt	--ple-io buffered --ple-row-cache 1048576	0	108
+ext4_direct_rc1m	/srv/pack-ext4/Hy4.1-flash-NVFP4.basalt	--ple-io direct --ple-row-cache 1048576	0	110
+ext4_ram_rc0	/srv/pack-ext4/Hy4.1-flash-NVFP4.basalt	--ple-io ram --ple-row-cache 0	0	125
+zfs_buffered_rc0	/srv/engram-test/Hy4.1-flash-NVFP4.basalt	--ple-io buffered --ple-row-cache 0	0	324
+zfs_buffered_rc1m	/srv/engram-test/Hy4.1-flash-NVFP4.basalt	--ple-io buffered --ple-row-cache 1048576	0	222
+zfs_direct_rc1m	/srv/engram-test/Hy4.1-flash-NVFP4.basalt	--ple-io direct --ple-row-cache 1048576	0	224
+[2026-12-29T02:10:34+00:00] RESTORE: starting basalt-hy41
+[2026-12-29T02:11:27+00:00] PROD_RESTORED after 52s
