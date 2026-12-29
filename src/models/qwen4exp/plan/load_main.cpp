@@ -97,7 +97,7 @@ int main(int argc, char** argv) {
 
     std::printf("loaded %.3f GiB in %.3f s with %d threads and %llu MiB chunks  ->  %.2f GiB/s\n",
                 (double) bytes / (1024.0 * 1024 * 1024), seconds, threads,
-                (unsigned long long) (loader.kChunk >> 20), gib_per_s);
+                (unsigned long long) (loader.chunk_bytes >> 20), gib_per_s);
     std::printf("per-layer checksums (FNV-1a 64):\n");
     for (uint64_t i = 0; i < layers && i < 4; ++i) {
         std::printf("  layer %llu  %016llx\n", (unsigned long long) i,

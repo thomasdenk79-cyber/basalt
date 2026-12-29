@@ -350,7 +350,6 @@ struct DevState {
 
 struct Loader::Impl {
     int threads;
-    uint64_t kChunk;   ///< chunk size in bytes
     std::map<std::tuple<std::string, int, bool, bool>, FileHandle> files;
     std::vector<std::unique_ptr<Worker>> workers;
     bool pinned = false;
@@ -361,7 +360,7 @@ struct Loader::Impl {
     std::atomic<uint64_t> buffered_bytes{0};   // bytes that were read the ordinary way after all
     std::vector<std::map<int, DevState>> streams;   // per worker, its copy stream on each device it wrote to
 
-    explicit Impl(int t, uint64_t chunk) : threads(std::max(1, t)), kChunk(chunk), streams((size_t) std::max(1, t)) {}
+    explicit Impl(int t) : threads(std::max(1, t)), streams((size_t) std::max(1, t)) {}
 
     // worker `wi`'s stream on device `d`, made on first use
     DevState* stream(int wi, int d) {
@@ -517,7 +516,7 @@ struct Loader::Impl {
     }
 };
 
-Loader::Loader(int threads, uint64_t chunk) : kChunk(chunk), impl_(new Impl(threads, chunk)) {}
+Loader::Loader(int threads, uint64_t chunk) : chunk_bytes(chunk), impl_(new Impl(threads)) {}
 
 bool Loader::prepare(const std::vector<int>& devices, std::string& err) {
     int prev = 0;
@@ -533,7 +532,7 @@ bool Loader::prepare(const std::vector<int>& devices, std::string& err) {
     return true;
 }
 bool Loader::preallocate_staging(std::string& err) {
-    return impl_->staging(impl_->threads, kChunk, 0, /*want_pinned=*/true, err);
+    return impl_->staging(impl_->threads, chunk_bytes, 0, /*want_pinned=*/true, err);
 }
 Loader::~Loader() = default;
 void Loader::release_staging() {
@@ -672,7 +671,7 @@ bool Loader::run(const LoadPlan& plan, std::string& err) {
     for (size_t i = 0; i < items.size(); ++i) {
         if (items[i].host && mirror[i].dst) continue;   // its device tasks place and count this range
         // a converted range is read in smaller pieces: its staging holds the raw bytes and what they become
-        const uint64_t step = items[i].conv == Conv::Copy ? kChunk : kChunk / 4;
+        const uint64_t step = items[i].conv == Conv::Copy ? chunk_bytes : chunk_bytes / 4;
         const bool from_file = items[i].from == nullptr;
         auto* pending = items[i].ready && from_file && items[i].host ? &remaining[items[i].ready.get()] : nullptr;
         if (from_file && items[i].dev != nullptr) device_bytes += items[i].bytes;
