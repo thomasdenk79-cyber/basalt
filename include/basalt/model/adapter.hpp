@@ -111,6 +111,8 @@ struct LoadRequest {
     int pool_workers = 0;             ///< CPU pool workers (0: the start-up pick, program::auto_pool_workers)
     int load_streams = 8;              ///< parallel read streams for the loader (default 8, range 1..16)
     bool load_streams_given = false;   ///< true when the user set --load-streams
+    int load_chunk_mib = 16;           ///< loader read chunk per stream in MiB (default 16, range 1..256)
+    bool load_chunk_mib_given = false; ///< true when the user set --load-chunk-mib
     kernels::cpu::PoolAffinity pool_affinity = kernels::cpu::PoolAffinity::All;
     bool pool_affinity_given = false;
     int peer_reserve_mib = 600;       ///< default reserve per peer

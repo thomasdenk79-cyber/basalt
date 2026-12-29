@@ -18,7 +18,9 @@ Result ModelAdapter::start(const LoadRequest& req, Started& out) const {
     std::unique_ptr<LoadedModel> m = make_model();
     if (!m) return {Status::NotImplemented, std::string(arch()) + ": this model runs its own start"};
     std::string err;
-    core::Loader loader(req.load_streams_given ? req.load_streams : basalt::model::flag_default::load_streams);
+    const int chunk_mib = req.load_chunk_mib_given ? req.load_chunk_mib : basalt::model::flag_default::load_chunk_mib;
+    core::Loader loader(req.load_streams_given ? req.load_streams : basalt::model::flag_default::load_streams,
+                        (uint64_t) chunk_mib << 20);
     // its copy streams on the main card (the current device) before the plan sizes anything there; a tier card's come with
     // its experts, after its slots are sized
     if (!loader.prepare({-1}, err)) return {Status::Error, std::string(arch()) + ": " + err};

@@ -578,7 +578,7 @@ public:
     /// Allocates and loads the model's `experts` section.  Prints nothing; the caller reports `note()` and the load
     /// rate, because those are the two numbers that say whether the arena is the one that was asked for.
     bool open(const ExpertFiles& files, int64_t n_layers, int64_t n_expert, int threads, std::string& err,
-              const std::string& shared_arena_file = {});
+              const std::string& shared_arena_file = {}, uint64_t chunk = 16ull << 20);
     void close();
 
     bool mapped() const { return base_ != nullptr; }

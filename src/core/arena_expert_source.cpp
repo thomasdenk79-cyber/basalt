@@ -92,7 +92,7 @@ ArenaExpertSource::~ArenaExpertSource() { close(); }
 
 bool ArenaExpertSource::open(const ExpertFiles& files_in, int64_t n_layers, int64_t n_expert, int threads,
                              std::string& err,
-                             const std::string& shared_arena_file) {
+                             const std::string& shared_arena_file, uint64_t chunk) {
     close();
     const std::string& path = files_in.experts.path;
     // the layout (the per-layer blobs) was loaded by the driver
@@ -233,7 +233,7 @@ bool ArenaExpertSource::open(const ExpertFiles& files_in, int64_t n_layers, int6
             it.host = a->data() + (size_t) loff[l];
             arena_plan.add(it);
         }
-        Loader arena_loader(std::max(threads, 1));
+        Loader arena_loader(std::max(threads, 1), chunk);
         const auto arena_t0 = std::chrono::steady_clock::now();
         std::string read_err;
         const bool read_ok = arena_loader.run(arena_plan, read_err);

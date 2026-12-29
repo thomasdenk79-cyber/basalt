@@ -63,7 +63,9 @@ int sources(Context& context) {
                           o.resident_cpu_experts ? " (resident mode)" : " (--mmap-experts)");
         srcp = &src;
     } else {
-        if (!arena_src.open(expert_files, g.n_layers, g.n_expert, o.load_streams_given ? o.load_streams : 6, err, o.shared_expert_arena)) {
+        const int chunk_mib = o.load_chunk_mib_given ? o.load_chunk_mib : basalt::model::flag_default::load_chunk_mib;
+        if (!arena_src.open(expert_files, g.n_layers, g.n_expert, o.load_streams_given ? o.load_streams : 6, err,
+                            o.shared_expert_arena, (uint64_t) chunk_mib << 20)) {
             return fatal_start_error(err);
         }
         if (!arena_src.ram_warning().empty())   // said before the load's numbers, which it explains

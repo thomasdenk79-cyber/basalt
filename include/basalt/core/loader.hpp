@@ -151,9 +151,10 @@ private:
 
 class Loader {
 public:
-    static constexpr uint64_t kChunk = 16ull << 20;   ///< what a thread reads at once
+    static constexpr uint64_t kDefaultChunk = 16ull << 20;   ///< default bytes a thread reads at once
+    uint64_t kChunk;   ///< what a thread reads at once
 
-    explicit Loader(int threads = 8);
+    explicit Loader(int threads = 8, uint64_t chunk = kDefaultChunk);
     ~Loader();
     /// Makes its copy streams on `devices` now, which it keeps until it is destroyed: a start prepares its loader before
     /// it sizes anything from the free memory, so what the streams take on a card is not the caches'.  -1: the calling

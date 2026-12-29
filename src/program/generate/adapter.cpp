@@ -408,6 +408,8 @@ bool load_request(const basalt::program::CommonOptions& o, const basalt::core::M
     lreq.pool_workers = o.pool_workers;
     lreq.load_streams = o.load_streams;
     lreq.load_streams_given = o.load_streams_given;
+    lreq.load_chunk_mib = o.load_chunk_mib;
+    lreq.load_chunk_mib_given = o.load_chunk_mib_given;
     lreq.pool_affinity = o.pool_affinity;
     lreq.pool_affinity_given = o.pool_affinity_given;
     lreq.peer_reserve_mib = o.peer_reserve_mib;

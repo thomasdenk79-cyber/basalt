@@ -227,7 +227,9 @@ bool Engine::vram_command(const std::string& cmd, std::string& e, bool for_sleep
                 slots.push_back(f.slot);
             }
             basalt::core::LoadPlan reads;
-            basalt::core::Loader loader(o.load_streams_given ? o.load_streams : basalt::model::flag_default::load_streams);
+            const int chunk_mib = o.load_chunk_mib_given ? o.load_chunk_mib : basalt::model::flag_default::load_chunk_mib;
+            basalt::core::Loader loader(o.load_streams_given ? o.load_streams : basalt::model::flag_default::load_streams,
+                                        (uint64_t) chunk_mib << 20);
             if (!basalt::core::plan_cache_slots(reads, src, xcache, 0, pairs.data(), slots.data(),
                                                 (int64_t) pairs.size(), ferr) || !loader.run(reads, ferr)) {
                 e = "VRAM: refilling the cache failed: " + ferr;

@@ -43,6 +43,7 @@ struct CommonOptions {
     std::vector<std::string> native_shards;
     int pool_workers = model::flag_default::pool_workers;   ///< >0 = the user's worker count; otherwise the start-up pick
     int load_streams = model::flag_default::load_streams;    ///< parallel read streams for the loader (default 8, range 1..16)
+    int load_chunk_mib = model::flag_default::load_chunk_mib; ///< loader read chunk per stream in MiB (default 16, range 1..256)
     /// The pool's core layout; the start-up pick unless given
     basalt::kernels::cpu::PoolAffinity pool_affinity = basalt::kernels::cpu::PoolAffinity::Auto;
     /// CS-T `--resident-budget-gib N`: the resident mode with a RAM budget - the N GiB of experts the GPU cache does
@@ -114,6 +115,7 @@ struct CommonOptions {
     bool pool_affinity_given = false;    // --pool-affinity on the command line
     bool pool_workers_given = false;     // --pool-workers on the command line
     bool load_streams_given = false;     // --load-streams on the command line
+    bool load_chunk_mib_given = false;   // --load-chunk-mib on the command line
     /// Stop when the model emits an end-of-turn token (the pack's own, or --eos-ids).
     bool stop_eos = false;
     /// --ram-reserve-mib: the RAM left free for the rest of the system (platform::ram_reserve); 0 turns the guard off.

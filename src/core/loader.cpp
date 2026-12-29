@@ -350,7 +350,7 @@ struct DevState {
 
 struct Loader::Impl {
     int threads;
-    uint64_t kChunk;   ///< bench: chunk size in bytes (env BASALT_LOAD_CHUNK_MIB)
+    uint64_t kChunk;   ///< chunk size in bytes
     std::map<std::tuple<std::string, int, bool, bool>, FileHandle> files;
     std::vector<std::unique_ptr<Worker>> workers;
     bool pinned = false;
@@ -517,7 +517,7 @@ struct Loader::Impl {
     }
 };
 
-Loader::Loader(int threads) : impl_(new Impl(threads, kChunk)) {}
+Loader::Loader(int threads, uint64_t chunk) : kChunk(chunk), impl_(new Impl(threads, chunk)) {}
 
 bool Loader::prepare(const std::vector<int>& devices, std::string& err) {
     int prev = 0;

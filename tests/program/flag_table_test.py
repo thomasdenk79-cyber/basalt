@@ -81,6 +81,12 @@ CASES = [
     ("-", ["--load-streams", "0"], 2, "--load-streams needs an integer in 1..16"),
     ("-", ["--load-streams", "17"], 2, "--load-streams needs an integer in 1..16"),
     ("-", ["--load-streams", "abc"], 2, "--load-streams needs an integer within range"),
+    ("-", ["--load-chunk-mib", "16"], None, "load_chunk_mib=16"),
+    ("-", ["--load-chunk-mib", "1"], None, "load_chunk_mib=1"),
+    ("-", ["--load-chunk-mib", "256"], None, "load_chunk_mib=256"),
+    ("-", ["--load-chunk-mib", "0"], 2, "--load-chunk-mib needs an integer in 1..256"),
+    ("-", ["--load-chunk-mib", "257"], 2, "--load-chunk-mib needs an integer in 1..256"),
+    ("-", ["--load-chunk-mib", "abc"], 2, "--load-chunk-mib needs an integer within range"),
     ("-", ["--max-new"], 2, "--max-new needs a value"),
 ]
 
