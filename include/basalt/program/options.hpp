@@ -42,7 +42,7 @@ struct CommonOptions {
     /// The files the source tensors are read from: the model file, which serves them as a GGUF.
     std::vector<std::string> native_shards;
     int pool_workers = model::flag_default::pool_workers;   ///< >0 = the user's worker count; otherwise the start-up pick
-    int load_streams = model::flag_default::load_streams;    ///< parallel read streams for the loader (default 8, clamped 1..16)
+    int load_streams = model::flag_default::load_streams;    ///< parallel read streams for the loader (default 8, range 1..16)
     /// The pool's core layout; the start-up pick unless given
     basalt::kernels::cpu::PoolAffinity pool_affinity = basalt::kernels::cpu::PoolAffinity::Auto;
     /// CS-T `--resident-budget-gib N`: the resident mode with a RAM budget - the N GiB of experts the GPU cache does

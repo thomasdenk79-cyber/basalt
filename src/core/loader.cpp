@@ -517,18 +517,7 @@ struct Loader::Impl {
     }
 };
 
-static uint64_t basalt_load_chunk_bytes() {
-    // Bench-only: override the loader's chunk size via env (default 16 MiB, clamp 1..256 MiB).
-    const char* raw = std::getenv("BASALT_LOAD_CHUNK_MIB");
-    int mib = 16;
-    if (raw) {
-        char* end = nullptr;
-        long v = std::strtol(raw, &end, 10);
-        if (end != raw && *end == '\\0' && v >= 1 && v <= 256) mib = (int) v;
-    }
-    return (uint64_t) mib << 20;
-}
-Loader::Loader(int threads) : kChunk(basalt_load_chunk_bytes()), impl_(new Impl(threads, kChunk)) {}
+Loader::Loader(int threads) : impl_(new Impl(threads, kChunk)) {}
 
 bool Loader::prepare(const std::vector<int>& devices, std::string& err) {
     int prev = 0;

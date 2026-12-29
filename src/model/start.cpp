@@ -18,21 +18,7 @@ Result ModelAdapter::start(const LoadRequest& req, Started& out) const {
     std::unique_ptr<LoadedModel> m = make_model();
     if (!m) return {Status::NotImplemented, std::string(arch()) + ": this model runs its own start"};
     std::string err;
-    // Bench-only: cap parallel load streams for small packs so preallocate_staging
-    // does not reserve 8 slots' worth of pinned staging for a tiny model.
-    int load_streams = req.load_streams;
-    {
-        uint64_t total_bytes = 0;
-        for (const auto& p : req.paths) {
-            uint64_t sz = 0;
-            if (basalt::platform::file_size(p, sz)) total_bytes += sz;
-        }
-        if (total_bytes > 0 && total_bytes < (1ull << 30)) {
-            load_streams = std::min(load_streams, 2);
-            if (load_streams < 1) load_streams = 1;
-        }
-    }
-    core::Loader loader(load_streams);
+    core::Loader loader(req.load_streams_given ? req.load_streams : basalt::model::flag_default::load_streams);
     // its copy streams on the main card (the current device) before the plan sizes anything there; a tier card's come with
     // its experts, after its slots are sized
     if (!loader.prepare({-1}, err)) return {Status::Error, std::string(arch()) + ": " + err};

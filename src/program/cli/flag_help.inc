@@ -277,7 +277,7 @@
 "                       count against the smaller count (half the E-cores on hybrid, physical\n"
 "                       worker cores on SMT) and keep the faster of the two (within 2%: the\n"
 "                       smaller); a count between them is not measured.\n"
-"  --load-streams N     number of parallel streams the loader uses to read the model file at start (default 8, clamped to 1..16)\n"
+"  --load-streams N     number of parallel streams the loader uses to read the model file at start (default 8, range 1..16)\n"
 "  --pool-affinity MODE Cores counted for automatic pool sizing (and on hybrid CPUs, p-cores\n"
 "                       restricts workers to the performance cores): all (physical cores),\n"
 "                       auto (default, P-cores and E-cores, unpinned) or p-cores (P-cores only).\n"

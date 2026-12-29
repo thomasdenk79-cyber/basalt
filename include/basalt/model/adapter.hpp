@@ -109,7 +109,8 @@ struct LoadRequest {
     int expert_cache = 0;             ///< VRAM expert slots over all layers (0 or -1: from the free memory)
     uint64_t resident_budget = 0;     ///< bytes the RAM tier may take (0: from the free memory)
     int pool_workers = 0;             ///< CPU pool workers (0: the start-up pick, program::auto_pool_workers)
-    int load_streams = 8;              ///< parallel read streams for the loader (default 8, clamped 1..16)
+    int load_streams = 8;              ///< parallel read streams for the loader (default 8, range 1..16)
+    bool load_streams_given = false;   ///< true when the user set --load-streams
     kernels::cpu::PoolAffinity pool_affinity = kernels::cpu::PoolAffinity::All;
     bool pool_affinity_given = false;
     int peer_reserve_mib = 600;       ///< default reserve per peer

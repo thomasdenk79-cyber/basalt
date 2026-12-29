@@ -54,7 +54,7 @@ int model(Context& context) {
     if (g.adapters != nullptr) context.adapters = &adapters;
     basalt::core::LoadPlan reads;
     std::vector<std::function<bool(std::string&)>> after;
-    basalt::core::Loader loader;
+    basalt::core::Loader loader(o.load_streams_given ? o.load_streams : basalt::model::flag_default::load_streams);
     {   // its copy streams on the cards whose weights are read before their caches are sized (the main card, a layer
         // split's stages), before anything is sized there; a tier card's come with its experts, after its slots are sized
         std::vector<int> devices;
