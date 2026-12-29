@@ -75,6 +75,12 @@ CASES = [
     ("-", ["--max-running", "2"], None, "max_running=2"),                             # a flag of every model but two
     ("ernie55", ["--max-running", "2"], 2, "unknown argument: --max-running"),
     ("-", ["--list-flags"], 2, "unknown argument: --list-flags"),                     # read before the flags, alone
+    ("-", ["--load-streams", "1"], None, "load_streams=1"),
+    ("-", ["--load-streams", "8"], None, "load_streams=8"),
+    ("-", ["--load-streams", "16"], None, "load_streams=16"),
+    ("-", ["--load-streams", "0"], 2, "--load-streams needs an integer in 1..16"),
+    ("-", ["--load-streams", "17"], 2, "--load-streams needs an integer in 1..16"),
+    ("-", ["--load-streams", "abc"], 2, "--load-streams needs an integer within range"),
     ("-", ["--max-new"], 2, "--max-new needs a value"),
 ]
 

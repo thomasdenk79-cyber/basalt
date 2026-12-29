@@ -13,6 +13,7 @@
 
 #include <algorithm>
 #include <atomic>
+#include <cstdlib>
 #include <cerrno>
 #include <cmath>
 #include <cstring>
@@ -349,6 +350,7 @@ struct DevState {
 
 struct Loader::Impl {
     int threads;
+    uint64_t kChunk;   ///< bench: chunk size in bytes (env BASALT_LOAD_CHUNK_MIB)
     std::map<std::tuple<std::string, int, bool, bool>, FileHandle> files;
     std::vector<std::unique_ptr<Worker>> workers;
     bool pinned = false;
@@ -359,7 +361,7 @@ struct Loader::Impl {
     std::atomic<uint64_t> buffered_bytes{0};   // bytes that were read the ordinary way after all
     std::vector<std::map<int, DevState>> streams;   // per worker, its copy stream on each device it wrote to
 
-    explicit Impl(int t) : threads(std::max(1, t)), streams((size_t) std::max(1, t)) {}
+    explicit Impl(int t, uint64_t chunk) : threads(std::max(1, t)), kChunk(chunk), streams((size_t) std::max(1, t)) {}
 
     // worker `wi`'s stream on device `d`, made on first use
     DevState* stream(int wi, int d) {
@@ -515,7 +517,18 @@ struct Loader::Impl {
     }
 };
 
-Loader::Loader(int threads) : impl_(new Impl(threads)) {}
+static uint64_t basalt_load_chunk_bytes() {
+    // Bench-only: override the loader's chunk size via env (default 16 MiB, clamp 1..256 MiB).
+    const char* raw = std::getenv("BASALT_LOAD_CHUNK_MIB");
+    int mib = 16;
+    if (raw) {
+        char* end = nullptr;
+        long v = std::strtol(raw, &end, 10);
+        if (end != raw && *end == '\\0' && v >= 1 && v <= 256) mib = (int) v;
+    }
+    return (uint64_t) mib << 20;
+}
+Loader::Loader(int threads) : kChunk(basalt_load_chunk_bytes()), impl_(new Impl(threads, kChunk)) {}
 
 bool Loader::prepare(const std::vector<int>& devices, std::string& err) {
     int prev = 0;

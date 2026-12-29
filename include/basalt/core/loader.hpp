@@ -151,7 +151,7 @@ private:
 
 class Loader {
 public:
-    static constexpr uint64_t kChunk = 16ull << 20;   ///< what a thread reads at once
+    uint64_t kChunk;   ///< what a thread reads at once (bench: overridable via BASALT_LOAD_CHUNK_MIB)
 
     explicit Loader(int threads = 8);
     ~Loader();

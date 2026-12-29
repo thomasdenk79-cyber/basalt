@@ -103,6 +103,10 @@ std::optional<int> store_flag(const model::FlagRow& row, const model::FlagValue&
         break;
     }
     case Flag::pool_workers: o.pool_workers = (int) v.number; o.pool_workers_given = true; break;
+    case Flag::load_streams: {
+        if (v.number < 1 || v.number > 16) { basalt::log::error("basalt", "--load-streams needs an integer in 1..16"); return 2; }
+        o.load_streams = (int) v.number; o.load_streams_given = true; break;
+    }
     case Flag::pool_affinity:
         o.pool_affinity_given = true;
         o.pool_affinity = text == "auto" ? basalt::kernels::cpu::PoolAffinity::Auto
