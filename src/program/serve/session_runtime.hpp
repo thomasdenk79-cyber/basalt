@@ -227,7 +227,7 @@ public:
         }
     }
     uint64_t idle_kv_bytes(int slot) const;
-    bool pool_park(int b, bool yield, bool* failed = nullptr, int requester = -1);
+    bool pool_park(int b, bool yield, bool* failed = nullptr, int requester = -1, bool skip_ram = false);
     bool pool_trim_partials(int b);
     bool release_partials(int b);
     basalt::model::Result pool_admit(int b, int64_t positions, int64_t prompt_tokens = 0);
@@ -292,6 +292,7 @@ public:
     void decode_stats_begin();
     int max_window() const { return rt_.session().max_window(); }
     int max_lookup_window() const { return rt_.session().max_lookup_window(); }
+    int max_greedy_lookup_window() const { return rt_.session().max_greedy_lookup_window(); }
     int max_verify_window() const { return std::max({1, rt_.session().max_window(), rt_.session().max_verify_window()}); }
     int draft_window();
     int64_t most_rows() const;
@@ -454,6 +455,8 @@ private:
     Flow slot_bind() override { rt_.set_active(slot_b); return Flow::proceed; }
     void slot_init(BSlot& sl) override;
     bool disk_kv_in_files(bool whole) const override { return !whole && rt_.session().streams_cells(); }
+    Flow load_disk(const basalt::core::ConversationStore::Match& m, uint64_t bytes, bool in_files,
+                   basalt::core::SavedConversation& out, std::string& error, bool& ok) override;
     Flow restore_image() override;
     void retain_image() override;
     void drop_stale_reuse() override { rt_.conversations->drop_reuse_unless(&rt_.session()); }
