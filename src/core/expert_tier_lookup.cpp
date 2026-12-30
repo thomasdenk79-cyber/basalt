@@ -57,6 +57,7 @@ void ExpertTier::apply(const PeerMove& m) {
     p->admit(m.layer, m.out, -1);
     p->admit(m.layer, m.in, m.slot);
     ram_idx_[base + m.out] = m.place;
+    if (m.upgrade_hint) last_miss_[base + m.out] = token_ + 1;
     if (ram_idx_[base + m.in] >= 0) free_places_[(size_t) m.layer].push_back(ram_idx_[base + m.in]);
     ram_idx_[base + m.in] = -1;
     // A rebalanced expert moving from a main-card copy into the peer clears its main copy once resident on the peer.
@@ -74,6 +75,34 @@ void ExpertTier::land(int layer) {
     if (tier_failed_) return;
     issue(layer, 0);
     if (tier_failed_) return;
+    // Every copy is waited for before any expert takes its place: after a failed wait, land_all() drops them all.
+    for (const Pending& p : pending_) {
+        if (p.layer != layer) continue;
+        if (const cudaError_t ce = cudaEventSynchronize(events_[(size_t) p.event]); ce != cudaSuccess) {
+            basalt::log::error(s_.area.c_str(), "tier land layer %d sync: %s", layer, cudaGetErrorString(ce));
+            tier_failed_ = true;
+            return;
+        }
+    }
+    for (const PeerMove& m : peer_moves_) {
+        if (m.layer != layer) continue;
+        std::string err;
+        // the refill wait is the second card's transfer time: no extra timing in the path, only this span. Prompt-phase
+        // transfers are not folded into the decode cost model, whose averages survive phase boundaries.
+        const bool price_peer = evict_auto_ && !evict_windows_.prompt_phase;
+        const auto t0 = price_peer ? std::chrono::steady_clock::now() : std::chrono::steady_clock::time_point{};
+        if (!peers_[(size_t) m.card]->read_until(m.in_mark, err)) {
+            basalt::log::error(s_.area.c_str(), "tier land layer %d second card %d: %s", layer, m.card, err.c_str());
+            tier_failed_ = true;
+            return;
+        }
+        if (price_peer) {
+            const uint64_t ns = (uint64_t) std::chrono::duration_cast<std::chrono::nanoseconds>(
+                                    std::chrono::steady_clock::now() - t0)
+                                    .count();
+            evict_costs_.peer.add(m.in_bytes + m.out_bytes, ns);
+        }
+    }
     size_t keep = 0;
     for (size_t i = 0; i < pending_.size(); ++i) {
         const Pending p = pending_[i];
@@ -81,30 +110,16 @@ void ExpertTier::land(int layer) {
             pending_[keep++] = p;
             continue;
         }
-        if (const cudaError_t ce = cudaEventSynchronize(events_[(size_t) p.event]); ce != cudaSuccess)
-            basalt::log::error(s_.area.c_str(), "tier land layer %d sync: %s", layer, cudaGetErrorString(ce));
         apply(p);
     }
     pending_.resize(keep);
     if (peer_moves_.empty()) return;
-    std::string err;
     keep = 0;
     for (size_t i = 0; i < peer_moves_.size(); ++i) {
         const PeerMove m = peer_moves_[i];
         if (m.layer != layer) {
             peer_moves_[keep++] = m;
             continue;
-        }
-        // the refill wait is the second card's transfer time: no extra timing in the path, only this span. Prompt-phase
-        // transfers are not folded into the decode cost model, whose averages survive phase boundaries.
-        const bool price_peer = evict_auto_ && !evict_windows_.prompt_phase;
-        const auto t0 = price_peer ? std::chrono::steady_clock::now() : std::chrono::steady_clock::time_point{};
-        peers_[(size_t) m.card]->read_until(m.in_mark, err);
-        if (price_peer) {
-            const uint64_t ns = (uint64_t) std::chrono::duration_cast<std::chrono::nanoseconds>(
-                                    std::chrono::steady_clock::now() - t0)
-                                    .count();
-            evict_costs_.peer.add(m.in_bytes + m.out_bytes, ns);
         }
         apply(m);
     }
@@ -185,6 +200,7 @@ void ExpertTier::begin_token(int n_tokens) {
     token_ += (uint64_t) n_tokens;
     claims_ = 0;
     claim_cap_ = s_.claims_per_row > 0 ? s_.claims_per_row * std::max(n_tokens, 1) : (int) kMaxPending;
+    peer_gate_.next_window();
     window_tokens_.store(std::max(n_tokens, 1), std::memory_order_relaxed);
     if (evict_auto_) {
         const bool was_prompt = evict_windows_.prompt_phase;
@@ -213,6 +229,7 @@ void ExpertTier::forget_use() {
     std::fill(ema_main_.begin(), ema_main_.end(), 0.0f);
     std::fill(ema_peer_.begin(), ema_peer_.end(), 0.0f);
     std::fill(ema_obs_.begin(), ema_obs_.end(), 0u);
+    peer_gate_.reset();
 }
 
 // The measured cost of each source is folded in where its duration already occurs: the file reads'
@@ -335,6 +352,7 @@ bool ExpertTier::lookup(int layer, const int32_t* ids, int k, Lookup& lk, std::s
         ema_main_[(size_t) layer] += alpha * ((float) n_main_hits - ema_main_[(size_t) layer]);
         ema_peer_[(size_t) layer] += alpha * ((float) n_peer_hits - ema_peer_[(size_t) layer]);
         rebalance_peer(layer, ids, k);
+        upgrade_peer_to_main(layer, ids, k);
     }
     if (evict_auto_) {   // the window closes at a fixed lookup count, never at begin_token alone
         core::policy::EvictWindow done;
